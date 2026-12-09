@@ -1,0 +1,53 @@
+/* ==========================================================
+   Beta — Brand Directory styles (brands.html)
+   Folder: css/brands.css
+   Highlights 10 Core Anchor Brands as cards + full A–Z index
+   ========================================================== */
+
+.brands-page { padding: 0 var(--pad) var(--space); max-width: 1440px; margin: 0 auto; }
+
+/* ---------- Page header ---------- */
+.brands__head { padding: clamp(2rem, 5vw, 3.5rem) 0 2.25rem; border-bottom: 1px solid var(--line); margin-bottom: clamp(2.5rem, 5vw, 4rem); display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; }
+.brands__head h1 { font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 300; letter-spacing: -.01em; }
+.brands__lead { color: var(--muted); max-width: 56ch; margin-top: .75rem; font-size: .95rem; }
+
+/* ---------- Section headings ---------- */
+.brands__section { margin-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+.brands__section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+.brands__eyebrow { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: .35rem; }
+
+/* ---------- 10 Core Anchor Brand Cards ---------- */
+.anchor-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; }
+.brand-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 175px; padding: 1.5rem; border: 1px solid var(--line); background: #fff; transition: border-color .25s ease, transform .25s ease, background-color .25s ease; }
+.brand-card:hover { border-color: var(--ink); transform: translateY(-2px); background: var(--bg-soft); }
+.brand-card__tier { font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.brand-card__name { font-size: 1.15rem; font-weight: 500; letter-spacing: .04em; margin: .8rem 0 .4rem; }
+.brand-card__focus { font-size: .82rem; color: var(--muted); line-height: 1.45; }
+.brand-card__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem; padding-top: .85rem; border-top: 1px solid var(--line); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+
+/* ---------- Specialty Brand Filter Pills ---------- */
+.tier-tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tier-tab { padding: .48rem 1rem; border: 1px solid var(--line); background: #fff; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); transition: all .2s ease; }
+.tier-tab:hover { border-color: var(--ink); color: var(--ink); }
+.tier-tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* ---------- Alphabetical A–Z Index ---------- */
+.az-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.az-group__letter { font-size: 1.5rem; font-weight: 300; padding-bottom: .5rem; margin-bottom: .75rem; border-bottom: 1px solid var(--ink); }
+.az-item { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line); transition: padding-left .2s ease; }
+.az-item:hover { padding-left: .35rem; }
+.az-item__name { font-size: .95rem; font-weight: 500; }
+.az-item__tag { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: right; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1200px) {
+  .anchor-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 820px) {
+  .anchor-grid { grid-template-columns: repeat(2, 1fr); }
+  .az-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .anchor-grid { grid-template-columns: 1fr; }
+  .az-grid { grid-template-columns: 1fr; }
+}

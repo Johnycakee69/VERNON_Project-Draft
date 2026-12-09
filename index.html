@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beta — Clothing, Shoes, Bags &amp; Accessories</title>
+  <meta name="description" content="Considered clothing, shoes, bags and accessories from our curated multi-tier brand lineup — for women and men.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+  <script src="data/product-factory.js" defer></script>
+  <script src="data/featured-products.js" defer></script>
+  <script src="data/catalog-builder.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ========== HEADER (shared across index.html, catalog.html, brands.html) ========== -->
+<header class="site-header">
+  <!-- Utility strip: the single WOMEN | MEN switcher -->
+  <div class="utility">
+    <div class="gender-switch" role="group" aria-label="Shopping for">
+      <button type="button" data-gender-switch="women" aria-pressed="false">Women</button>
+      <span class="divider" aria-hidden="true">|</span>
+      <button type="button" data-gender-switch="men" aria-pressed="true">Men</button>
+    </div>
+    <div class="utility__links">
+      <a href="#">Help</a>
+      <a href="#">Stores</a>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Main"> 
+    <a href="index.html" class="logo">Beta</a>
+
+    <!-- 6 core categories; each .mega panel is filled by js/script.js -->
+    <ul class="nav__links">
+      <li class="nav__item"><a href="catalog.html">New Arrival</a><div class="mega" data-mega="new-arrival"></div></li>
+      <li class="nav__item"><a href="brands.html">Brand</a><div class="mega" data-mega="brand"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=clothing">Clothing</a><div class="mega" data-mega="clothing"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=shoes">Shoes</a><div class="mega" data-mega="shoes"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=accessories">Accessories</a><div class="mega" data-mega="accessories"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=bags">Bags</a><div class="mega" data-mega="bags"></div></li>
+    </ul>
+
+    <div class="nav__actions">
+      <button class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+      </button>
+      <button class="icon-btn" id="cart-open" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+        <span class="badge" id="cart-count" aria-live="polite">0</span>
+      </button>
+      <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div id="mobile-menu-list"></div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ========== SPLIT HERO (Women left, Men right — matches switcher order) ========== -->
+  <section class="hero" aria-label="Shop by gender">
+    <article class="hero__half" id="women">
+      <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=75" alt="Woman in a pale blue coat carrying a leather crossbody bag">
+      <div class="hero__content">
+        <p class="eyebrow">Women</p>
+        <h1>Quiet style,<br>every day.</h1>
+        <a class="btn btn--light" href="catalog.html?gender=women">Shop Women</a>
+      </div>
+    </article>
+    <article class="hero__half" id="men">
+      <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&q=75" alt="Man in a navy suit, white shirt and brown leather shoes">
+      <div class="hero__content">
+        <p class="eyebrow">Men</p>
+        <h1>Built to last,<br>made to move.</h1>
+        <a class="btn btn--light" href="catalog.html?gender=men">Shop Men</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ========== SHOP BY OCCASION (Bellroy-style, edge-to-edge 3 × 2) ========== -->
+  <section class="occasions" aria-labelledby="occasion-title">
+    <div class="section-head section-head--center">
+      <h2 id="occasion-title">Shop by Occasion</h2>
+      <p class="section-head__sub">Pieces chosen for where your day takes you.</p>
+    </div>
+
+    <div class="occasion-grid">
+      <a class="tile" href="catalog.html?occasion=Work%20%26%20Office">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=70" alt="Man buttoning a dark suit jacket" loading="lazy">
+        <span class="tile__label">Work &amp; Office</span>
+      </a>
+      <a class="tile" href="catalog.html?occasion=Travel">
+        <img src="https://images.unsplash.com/photo-1559582798-678dfc71ccd8?auto=format&fit=crop&w=900&q=70" alt="Man in a camel coat carrying a leather duffel bag" loading="lazy">
+        <span class="tile__label">Travel</span>
+      </a>
+      <a class="tile" href="catalog.html?occasion=Everyday">
+        <img src="https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=900&q=70" alt="Man in a muted sweatshirt and jeans leaning on a wall" loading="lazy">
+        <span class="tile__label">Everyday</span>
+      </a>
+      <a class="tile" href="catalog.html?occasion=Campus">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=70" alt="Students studying together with laptops" loading="lazy">
+        <span class="tile__label">Campus</span>
+      </a>
+      <a class="tile" href="catalog.html?occasion=Active%20%26%20Sport">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=70" alt="Athlete lifting a barbell in a gym" loading="lazy">
+        <span class="tile__label">Active &amp; Sport</span>
+      </a>
+      <a class="tile" href="catalog.html?occasion=Evening">
+        <img src="https://images.unsplash.com/photo-1600091166971-7f9faad6c1e2?auto=format&fit=crop&w=900&q=70" alt="Checked dinner jacket with bow tie on a tailor's mannequin" loading="lazy">
+        <span class="tile__label">Evening</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== TRENDING NOW (rendered with real-time Bellroy swatches by js/home.js) ========== -->
+  <section class="trending" id="trending" aria-labelledby="trending-title">
+    <div class="section-head">
+      <h2 id="trending-title">Trending Now</h2>
+      <a class="link-arrow" href="catalog.html">View All →</a>
+    </div>
+    <div class="product-grid" id="trending-grid"></div>
+  </section>
+
+  <!-- ========== TRUST BAR ========== -->
+  <section class="trust" aria-label="Our promises">
+    <div class="trust__item"><h3>Free Shipping</h3><p>On all orders over $75</p></div>
+    <div class="trust__item"><h3>30-Day Returns</h3><p>Changed your mind? No problem.</p></div>
+    <div class="trust__item"><h3>2-Year Warranty</h3><p>Built well, backed properly.</p></div>
+  </section>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div>
+      <a href="index.html" class="logo">Beta</a>
+      <p class="footer__tag">Clothing, shoes, bags and accessories — designed to be kept.</p>
+    </div>
+    <nav aria-label="Shop"><h4>Shop</h4>
+      <ul><li><a href="catalog.html?gender=women">Women</a></li><li><a href="catalog.html?gender=men">Men</a></li><li><a href="brands.html">Brand Directory</a></li><li><a href="catalog.html">All Products</a></li></ul></nav>
+    <nav aria-label="Help"><h4>Help</h4>
+      <ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Warranty</a></li><li><a href="#">Contact</a></li></ul></nav>
+    <nav aria-label="Company"><h4>Company</h4>
+      <ul><li><a href="#">About</a></li><li><a href="#">Journal</a></li><li><a href="#">Careers</a></li><li><a href="#">Instagram</a></li></ul></nav>
+  </div>
+  <p class="footer__legal">© 2026 Beta. All rights reserved.</p>
+</footer>
+
+<!-- ========== CART DRAWER ========== -->
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer__head">
+    <h2>Your Cart</h2>
+    <button class="icon-btn" id="cart-close" aria-label="Close cart">✕</button>
+  </div>
+  <ul class="drawer__items" id="cart-items"></ul>
+  <div class="drawer__foot">
+    <p class="drawer__total"><span>Subtotal</span><strong id="cart-total">$0.00</strong></p>
+    <button class="btn btn--dark btn--block">Checkout</button>
+  </div>
+</aside>
+
+</body>
+</html>

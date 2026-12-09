@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalog — Beta</title>
+  <meta name="description" content="Browse clothing, shoes, accessories and bags at Beta.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <script src="js/script.js" defer></script>
+  <script src="data/product-factory.js" defer></script>
+  <script src="data/featured-products.js" defer></script>
+  <script src="data/catalog-builder.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ========== HEADER (shared across index.html, catalog.html, brands.html) ========== -->
+<header class="site-header">
+  <div class="utility">
+    <div class="gender-switch" role="group" aria-label="Shopping for">
+      <button type="button" data-gender-switch="women" aria-pressed="false">Women</button>
+      <span class="divider" aria-hidden="true">|</span>
+      <button type="button" data-gender-switch="men" aria-pressed="true">Men</button>
+    </div>
+    <div class="utility__links">
+      <a href="#">Help</a>
+      <a href="#">Stores</a>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" class="logo">Beta</a>
+
+    <ul class="nav__links">
+      <li class="nav__item"><a href="catalog.html">New Arrival</a><div class="mega" data-mega="new-arrival"></div></li>
+      <li class="nav__item"><a href="brands.html">Brand</a><div class="mega" data-mega="brand"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=clothing">Clothing</a><div class="mega" data-mega="clothing"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=shoes">Shoes</a><div class="mega" data-mega="shoes"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=accessories">Accessories</a><div class="mega" data-mega="accessories"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=bags">Bags</a><div class="mega" data-mega="bags"></div></li>
+    </ul>
+
+    <div class="nav__actions">
+      <button class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+      </button>
+      <button class="icon-btn" id="cart-open" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+        <span class="badge" id="cart-count" aria-live="polite">0</span>
+      </button>
+      <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div id="mobile-menu-list"></div>
+  </div>
+</header>
+
+<main id="main" class="catalog">
+
+  <!-- Breadcrumb (populated by js/catalog.js) -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol id="breadcrumb">
+      <li><a href="index.html">Home</a></li>
+      <li aria-current="page">Catalog</li>
+    </ol>
+  </nav>
+
+  <!-- Page title + toolbar -->
+  <header class="catalog__head">
+    <div>
+      <h1 id="catalog-title">All Products</h1>
+      <p class="catalog__count" id="result-count" aria-live="polite">0 items</p>
+    </div>
+    <div class="catalog__tools">
+      <a class="back-home" href="index.html">← Back to Home</a>
+      <button class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
+      <label class="sort">
+        <span>Sort</span>
+        <select id="sort">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <div class="catalog__layout">
+
+    <!-- Dynamic filter sidebar (4 universal + subcategory-specific filters) -->
+    <aside class="filters" id="filters" aria-label="Product filters">
+      <form id="filter-form">
+        <div id="filter-groups"></div>
+        <button type="button" id="clear-filters" class="link-arrow filters__clear">Clear All</button>
+      </form>
+    </aside>
+
+    <!-- Product grid (rendered by js/catalog.js) -->
+    <section aria-label="Products">
+      <div class="active-chips" id="active-chips" hidden></div>
+      <div class="product-grid product-grid--3" id="catalog-grid"></div>
+      <div class="pagination" id="catalog-pagination" hidden>
+        <p class="pagination__status" id="pagination-status" aria-live="polite"></p>
+        <div class="pagination__track" aria-hidden="true">
+          <div class="pagination__fill" id="pagination-fill"></div>
+        </div>
+        <button type="button" class="btn btn--outline pagination__btn" id="load-more-btn">Load More</button>
+      </div>
+      <div class="empty" id="empty-state" hidden>
+        <p>No products match these filters.</p>
+        <button type="button" class="btn btn--dark" id="empty-reset">Clear All</button>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div>
+      <a href="index.html" class="logo">Beta</a>
+      <p class="footer__tag">Clothing, shoes, bags and accessories — designed to be kept.</p>
+    </div>
+    <nav aria-label="Shop"><h4>Shop</h4>
+      <ul><li><a href="catalog.html?gender=women">Women</a></li><li><a href="catalog.html?gender=men">Men</a></li><li><a href="brands.html">Brand Directory</a></li><li><a href="catalog.html">All Products</a></li></ul></nav>
+    <nav aria-label="Help"><h4>Help</h4>
+      <ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Warranty</a></li><li><a href="#">Contact</a></li></ul></nav>
+    <nav aria-label="Company"><h4>Company</h4>
+      <ul><li><a href="#">About</a></li><li><a href="#">Journal</a></li><li><a href="#">Careers</a></li><li><a href="#">Instagram</a></li></ul></nav>
+  </div>
+  <p class="footer__legal">© 2026 Beta. All rights reserved.</p>
+</footer>
+
+<!-- ========== CART DRAWER ========== -->
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer__head">
+    <h2>Your Cart</h2>
+    <button class="icon-btn" id="cart-close" aria-label="Close cart">✕</button>
+  </div>
+  <ul class="drawer__items" id="cart-items"></ul>
+  <div class="drawer__foot">
+    <p class="drawer__total"><span>Subtotal</span><strong id="cart-total">$0.00</strong></p>
+    <button class="btn btn--dark btn--block">Checkout</button>
+  </div>
+</aside>
+
+</body>
+</html>

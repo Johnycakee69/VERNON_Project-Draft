@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product — Beta</title>
+  <meta name="description" content="Explore product specifications, materials, colorways and sizing at Beta.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/product.css">
+  <script src="js/script.js" defer></script>
+  <script src="data/product-factory.js" defer></script>
+  <script src="data/featured-products.js" defer></script>
+  <script src="data/catalog-builder.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/product-page.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ========== HEADER (shared across index.html, catalog.html, brands.html, product.html) ========== -->
+<header class="site-header">
+  <div class="utility">
+    <div class="gender-switch" role="group" aria-label="Shopping for">
+      <button type="button" data-gender-switch="women" aria-pressed="false">Women</button>
+      <span class="divider" aria-hidden="true">|</span>
+      <button type="button" data-gender-switch="men" aria-pressed="true">Men</button>
+    </div>
+    <div class="utility__links">
+      <a href="#">Help</a>
+      <a href="#">Stores</a>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" class="logo">Beta</a>
+
+    <ul class="nav__links">
+      <li class="nav__item"><a href="catalog.html">New Arrival</a><div class="mega" data-mega="new-arrival"></div></li>
+      <li class="nav__item"><a href="brands.html">Brand</a><div class="mega" data-mega="brand"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=clothing">Clothing</a><div class="mega" data-mega="clothing"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=shoes">Shoes</a><div class="mega" data-mega="shoes"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=accessories">Accessories</a><div class="mega" data-mega="accessories"></div></li>
+      <li class="nav__item"><a href="catalog.html?category=bags">Bags</a><div class="mega" data-mega="bags"></div></li>
+    </ul>
+
+    <div class="nav__actions">
+      <button class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+      </button>
+      <button class="icon-btn" id="cart-open" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+        <span class="badge" id="cart-count" aria-live="polite">0</span>
+      </button>
+      <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div id="mobile-menu-list"></div>
+  </div>
+</header>
+
+<main id="main" class="pdp">
+
+  <!-- Dynamic Breadcrumb: Home / Gender / Category / Subcategory -->
+  <nav class="breadcrumb pdp__breadcrumb" aria-label="Breadcrumb">
+    <ol id="pdp-breadcrumb">
+      <li><a href="index.html">Home</a></li>
+      <li aria-current="page">Product</li>
+    </ol>
+  </nav>
+
+  <!-- 2-Column Main Section: Left Bellroy Gallery | Right Sticky Purchase & Specs -->
+  <section class="pdp__grid" aria-label="Product details">
+
+    <!-- LEFT: Interactive Gallery -->
+    <div class="pdp-gallery">
+      <div class="pdp-gallery__stage">
+        <img id="pdp-main-img" src="" alt="">
+      </div>
+      <div class="pdp-gallery__thumbs" id="pdp-thumbs" role="group" aria-label="Product gallery thumbnails"></div>
+    </div>
+
+    <!-- RIGHT: Sticky Purchase & Specs Panel -->
+    <div class="pdp-info">
+      <a class="pdp-info__brand" id="pdp-brand" href="catalog.html"></a>
+      <h1 class="pdp-info__title" id="pdp-title"></h1>
+      <p class="pdp-info__price" id="pdp-price"></p>
+
+      <!-- Material & Color Visual Selector (Bellroy Style) -->
+      <div class="pdp-block" id="pdp-color-block">
+        <p class="pdp-label">
+          <span>Material &amp; color:</span>
+          <strong id="pdp-color-label"></strong>
+        </p>
+        <div class="pdp-color-cards" id="pdp-color-cards" role="group" aria-label="Select colorway"></div>
+      </div>
+
+      <!-- Adaptive Size Selector (ZALORA + Bellroy Mix) -->
+      <div class="pdp-block" id="pdp-size-block"></div>
+
+      <!-- Primary Actions: Add to Bag + Wishlist Heart -->
+      <div class="pdp-actions">
+        <button type="button" class="btn btn--dark pdp-actions__add" id="pdp-add-btn">Add to Bag</button>
+        <button type="button" class="pdp-actions__wish" id="pdp-wish-btn" aria-label="Save to wishlist" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.2-9.2C1.6 8.2 3.7 5 7 5c2 0 3.7 1.1 5 2.8C13.3 6.1 15 5 17 5c3.3 0 5.4 3.2 4.2 6.3-1.7 4.5-9.2 9.2-9.2 9.2Z"/></svg>
+        </button>
+      </div>
+      <p class="pdp-error" id="pdp-size-error" role="alert" hidden>Please select an available size before adding to bag.</p>
+
+      <!-- Editorial Tagline + 2×3 Feature Highlights Grid (Bellroy Style) -->
+      <div class="pdp-editorial">
+        <p class="pdp-tagline" id="pdp-tagline"></p>
+        <ul class="pdp-highlights" id="pdp-highlights"></ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Full-Width Collapsible Accordions -->
+  <section class="pdp-accordions" aria-label="Product specifications">
+    <details class="pdp-acc" open>
+      <summary>Features</summary>
+      <ul class="pdp-acc__list" id="acc-features"></ul>
+    </details>
+    <details class="pdp-acc">
+      <summary>Materials &amp; Care</summary>
+      <ul class="pdp-acc__list" id="acc-materials"></ul>
+    </details>
+    <details class="pdp-acc">
+      <summary>Dimensions &amp; Shipping</summary>
+      <ul class="pdp-acc__list" id="acc-dimensions"></ul>
+    </details>
+  </section>
+
+  <!-- You May Also Like (4-Column Related Row with Real-Time Swatches) -->
+  <section class="pdp-related" aria-labelledby="related-title">
+    <div class="pdp-related__head">
+      <h2 id="related-title">You May Also Like</h2>
+      <a class="link-arrow" id="related-view-all" href="catalog.html">View All →</a>
+    </div>
+    <div class="product-grid" id="pdp-related-grid"></div>
+  </section>
+
+</main>
+
+<!-- ========== SIZE GUIDE MODAL (ZALORA Style) ========== -->
+<div class="modal-backdrop" id="size-modal-backdrop" hidden></div>
+<div class="size-modal" id="size-modal" role="dialog" aria-modal="true" aria-labelledby="size-modal-title" hidden>
+  <div class="size-modal__head">
+    <h2 id="size-modal-title">Size Guide</h2>
+    <button type="button" class="icon-btn" id="size-modal-close" aria-label="Close size guide">✕</button>
+  </div>
+  <p class="size-modal__note" id="size-modal-note">Use the conversion chart below to compare EU, International, and US sizing.</p>
+  <div class="size-modal__table-wrap" id="size-modal-table"></div>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div>
+      <a href="index.html" class="logo">Beta</a>
+      <p class="footer__tag">Clothing, shoes, bags and accessories — designed to be kept.</p>
+    </div>
+    <nav aria-label="Shop"><h4>Shop</h4>
+      <ul><li><a href="catalog.html?gender=women">Women</a></li><li><a href="catalog.html?gender=men">Men</a></li><li><a href="brands.html">Brand Directory</a></li><li><a href="catalog.html">All Products</a></li></ul></nav>
+    <nav aria-label="Help"><h4>Help</h4>
+      <ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Warranty</a></li><li><a href="#">Contact</a></li></ul></nav>
+    <nav aria-label="Company"><h4>Company</h4>
+      <ul><li><a href="#">About</a></li><li><a href="#">Journal</a></li><li><a href="#">Careers</a></li><li><a href="#">Instagram</a></li></ul></nav>
+  </div>
+  <p class="footer__legal">© 2026 Beta. All rights reserved.</p>
+</footer>
+
+<!-- ========== CART DRAWER ========== -->
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer__head">
+    <h2>Your Bag</h2>
+    <button class="icon-btn" id="cart-close" aria-label="Close cart">✕</button>
+  </div>
+  <ul class="drawer__items" id="cart-items"></ul>
+  <div class="drawer__foot">
+    <p class="drawer__total"><span>Subtotal</span><strong id="cart-total">$0.00</strong></p>
+    <button class="btn btn--dark btn--block">Checkout</button>
+  </div>
+</aside>
+
+</body>
+</html>
