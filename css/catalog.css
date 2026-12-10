@@ -61,9 +61,12 @@
 .pagination__btn:hover { background: var(--ink); color: #fff; }
 .pagination__btn[hidden] { display: none; }
 
-/* ---------- Empty state ---------- */
-.empty { text-align: center; padding: 4.5rem 1rem; color: var(--muted); border: 1px solid var(--line); }
-.empty p { margin-bottom: 1.5rem; }
+/* ---------- Empty state (with MR PORTER animated character) ---------- */
+.empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 3.5rem 1.5rem; color: var(--muted); border: 1px solid var(--line); }
+.empty[hidden] { display: none; }
+.empty__title { font-size: 1.05rem; color: var(--ink); font-weight: 400; margin: .75rem 0 .35rem; }
+.empty__sub { font-size: .88rem; color: var(--muted); margin-bottom: .25rem; }
+.empty__reset { margin-top: 1.5rem; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {

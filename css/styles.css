@@ -211,6 +211,154 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 300; letter-spacing: -.
 .drawer__total { display: flex; justify-content: space-between; margin-bottom: 1rem; }
 
 /* ==========================================================
+   INSTANT SEARCH OVERLAY + MR PORTER EDITORIAL CHARACTER
+   ========================================================== */
+.search-backdrop { position: fixed; inset: 0; top: var(--header-h); background: rgba(18,18,18,.42); z-index: 75; opacity: 0; transition: opacity .26s ease; }
+.search-backdrop.is-open { opacity: 1; }
+.search-backdrop[hidden], .search-overlay[hidden] { display: none; }
+
+.search-overlay {
+  position: fixed; left: 0; right: 0; top: var(--header-h); z-index: 80;
+  background: #fff; border-bottom: 1px solid var(--line);
+  box-shadow: 0 24px 48px rgba(0,0,0,.1);
+  max-height: calc(100vh - var(--header-h)); overflow-y: auto;
+  transform: translateY(-14px); opacity: 0;
+  transition: transform .28s cubic-bezier(.2,.7,.2,1), opacity .24s ease;
+}
+.search-overlay.is-open { transform: none; opacity: 1; }
+.search-overlay__inner { max-width: 1240px; margin: 0 auto; padding: 1.5rem var(--pad) 2.25rem; }
+
+.search-bar { display: flex; align-items: center; gap: .9rem; padding-bottom: 1rem; border-bottom: 1.5px solid var(--ink); }
+.search-bar__icon { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+.search-bar__input { flex: 1; border: 0; background: transparent; font-size: clamp(1rem, 1.8vw, 1.25rem); font-weight: 300; color: var(--ink); outline: none; min-width: 0; }
+.search-bar__input::placeholder { color: #9c9891; }
+.search-bar__input::-webkit-search-cancel-button { display: none; }
+.search-bar__clear { background: none; border: 0; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: .25rem .4rem; }
+.search-bar__clear:hover { color: var(--ink); }
+.search-bar__clear[hidden] { display: none; }
+.search-bar__close { flex-shrink: 0; font-size: 1rem; }
+
+.search-body { padding-top: 1.75rem; }
+.search-section-label { font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.search-link-muted { background: none; border: 0; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.search-link-muted:hover { color: var(--ink); }
+
+/* Idle state: Centered MR PORTER Character + Recent/Popular Pills */
+.search-idle { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; }
+.search-idle__lists { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 1.25rem; }
+.search-pills-group { display: flex; flex-direction: column; gap: .65rem; }
+.search-pills-head { display: flex; align-items: center; justify-content: center; gap: .85rem; }
+.search-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.search-pills--center { justify-content: center; margin-top: 1rem; }
+.search-pill {
+  display: inline-flex; align-items: center; padding: .48rem .95rem;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  font-size: .8rem; letter-spacing: .04em; transition: border-color .2s, background-color .2s, color .2s;
+}
+.search-pill:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
+
+/* Live Results: Compact Typing Character + 5-Card Row */
+.search-results__head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.4rem; }
+.search-results__status { display: flex; align-items: center; gap: .9rem; }
+.search-results__count { font-size: .9rem; color: var(--muted); margin-top: .15rem; }
+.search-results__count strong { color: var(--ink); font-weight: 600; }
+
+.search-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.1rem; }
+.search-card { display: flex; flex-direction: column; text-align: left; }
+.search-card__img { display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--bg-soft); margin-bottom: .65rem; }
+.search-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.search-card:hover .search-card__img img { transform: scale(1.05); }
+.search-card__brand { font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.search-card__name { font-size: .84rem; font-weight: 500; line-height: 1.3; margin: .18rem 0 .22rem; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.search-card:hover .search-card__name { text-decoration: underline; text-underline-offset: 2px; }
+.search-card__price { font-size: .82rem; color: var(--muted); }
+.search-results__foot { display: flex; justify-content: center; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+
+/* Zero-results state inside search overlay */
+.search-empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: .75rem 0 1rem; }
+.search-empty__sub { font-size: .88rem; color: var(--muted); margin-top: .35rem; }
+
+/* ---------- MR PORTER-Style Editorial Character SVG & Pure CSS Animations ---------- */
+.editorial-char { display: flex; flex-direction: column; align-items: center; gap: .45rem; color: var(--ink); }
+.editorial-char__svg { width: 112px; height: 128px; overflow: visible; }
+.editorial-char__caption { font-size: .92rem; font-weight: 400; color: var(--ink); letter-spacing: .01em; }
+
+/* Compact badge variant used beside live results while typing */
+.editorial-char--compact .editorial-char__svg { width: 54px; height: 62px; }
+
+/* Default pose layer visibility */
+.editorial-char .char-arm-inspect,
+.editorial-char .char-arms-shrug,
+.editorial-char .char-question { opacity: 0; transition: opacity .25s ease; }
+
+.editorial-char .char-body { transform-origin: 70px 142px; }
+.editorial-char .char-head { transform-origin: 70px 44px; }
+.editorial-char .char-arm-left { transform-origin: 48px 56px; }
+.editorial-char .char-arm-right { transform-origin: 92px 56px; }
+.editorial-char .char-bag { transform-origin: 42px 91px; }
+.editorial-char .char-arm-inspect { transform-origin: 92px 56px; }
+.editorial-char .char-arms-shrug { transform-origin: 70px 57px; }
+.editorial-char .char-question { transform-origin: 105px 25px; }
+
+/* IDLE POSE: gentle breathing/coat sway, bag pendulums subtly, occasional wrist-check & head tilt */
+.editorial-char[data-pose="idle"] .char-body { animation: mpBreathe 3.8s ease-in-out infinite; }
+.editorial-char[data-pose="idle"] .char-head { animation: mpHeadTilt 4.8s ease-in-out infinite; }
+.editorial-char[data-pose="idle"] .char-bag { animation: mpBagSway 3.8s ease-in-out infinite; }
+.editorial-char[data-pose="idle"] .char-arm-right { animation: mpWristCheck 4.8s ease-in-out infinite; }
+
+/* TYPING / INSPECTING POSE: raises magnifying glass + attentive nodding */
+.editorial-char[data-pose="typing"] .char-arm-right { opacity: 0; }
+.editorial-char[data-pose="typing"] .char-arm-inspect { opacity: 1; animation: mpInspect 1.8s ease-in-out infinite; }
+.editorial-char[data-pose="typing"] .char-head { animation: mpNod 1.8s ease-in-out infinite; }
+.editorial-char[data-pose="typing"] .char-body { animation: mpBreathe 2.6s ease-in-out infinite; }
+
+/* EMPTY / ZERO-RESULTS POSE: charming shrug + looking around + floating '?' */
+.editorial-char[data-pose="empty"] .char-arm-left,
+.editorial-char[data-pose="empty"] .char-arm-right { opacity: 0; }
+.editorial-char[data-pose="empty"] .char-arms-shrug { opacity: 1; animation: mpShrug 2.6s ease-in-out infinite; }
+.editorial-char[data-pose="empty"] .char-head { animation: mpLookAround 3.2s ease-in-out infinite; }
+.editorial-char[data-pose="empty"] .char-question { opacity: 1; animation: mpFloatQ 2.4s ease-in-out infinite; }
+
+@keyframes mpBreathe {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50%      { transform: translateY(-1.6px) scaleY(1.012); }
+}
+@keyframes mpHeadTilt {
+  0%, 100% { transform: rotate(0deg); }
+  30%      { transform: rotate(4deg); }
+  65%      { transform: rotate(-2.5deg); }
+}
+@keyframes mpBagSway {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(3.2deg); }
+}
+@keyframes mpWristCheck {
+  0%, 20%, 100% { transform: rotate(0deg); }
+  45%, 60%      { transform: rotate(-10deg) translate(-1px, -2px); }
+}
+@keyframes mpInspect {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50%      { transform: rotate(-6deg) translateY(-2px); }
+}
+@keyframes mpNod {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50%      { transform: rotate(4deg) translateY(1px); }
+}
+@keyframes mpShrug {
+  0%, 100% { transform: translateY(0); }
+  45%, 65% { transform: translateY(-3.5px); }
+}
+@keyframes mpLookAround {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  30%      { transform: translateX(-2px) rotate(-5deg); }
+  70%      { transform: translateX(2px) rotate(5deg); }
+}
+@keyframes mpFloatQ {
+  0%, 100% { transform: translateY(0); opacity: .55; }
+  50%      { transform: translateY(-4px); opacity: 1; }
+}
+
+/* ==========================================================
    RESPONSIVE
    ========================================================== */
 @media (max-width: 1100px) {
@@ -221,6 +369,7 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 300; letter-spacing: -.
   .occasion-grid { grid-template-columns: repeat(2, 1fr); }   /* tablet: 2 columns */
   .product-grid { grid-template-columns: repeat(2, 1fr); }
   .footer__grid { grid-template-columns: 1fr 1fr; }
+  .search-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   /* Collapse the 6 links into a hamburger + accordion */
@@ -238,6 +387,7 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 300; letter-spacing: -.
   .tile__label::after { opacity: 1; transform: none; }
   .trust { grid-template-columns: 1fr; }
   .section-head { flex-wrap: wrap; gap: 1rem; }
+  .search-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
   .logo { font-size: .85rem; letter-spacing: .14em; }
@@ -247,5 +397,5 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 300; letter-spacing: -.
   .product .btn { padding: .75rem .5rem; font-size: .7rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
 }

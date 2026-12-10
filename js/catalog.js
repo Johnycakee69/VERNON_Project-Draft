@@ -7,7 +7,7 @@
 (() => {
   'use strict';
 
-  const { slug, MENU, DEPARTMENTS, renderProductCard } = window.Store;
+  const { slug, esc, MENU, DEPARTMENTS, renderProductCard } = window.Store;
   const PRODUCTS = window.PRODUCTS || [];
   const SCHEMAS = window.FILTER_SCHEMAS;
 
@@ -50,6 +50,7 @@
   /* ---------- State (initialized from URLSearchParams) ---------- */
   const params = new URLSearchParams(window.location.search);
   const state = {
+    q: (params.get('q') || '').trim(),
     category: params.get('category') || '',
     subcategories: params.getAll('subcategory').filter(Boolean),
     brands: params.getAll('brand').filter(Boolean),
@@ -97,10 +98,18 @@
     });
   }
 
+  /* ---------- Source Product Pool (uses SearchEngine when ?q= is active) ---------- */
+  function sourceProducts() {
+    if (state.q && window.SearchEngine?.searchProducts) {
+      return window.SearchEngine.searchProducts(state.q);
+    }
+    return PRODUCTS;
+  }
+
   /* ---------- Filter Helper (supports excluding 1 facet for live sidebar counts) ---------- */
   function filterByState(excludeFacet = '') {
     const specificSchema = activeSpecificSchema();
-    return PRODUCTS.filter(p => {
+    return sourceProducts().filter(p => {
       if (state.category && p.category !== state.category) return false;
       if (excludeFacet !== 'subcategory' && state.subcategories.length && !state.subcategories.includes(p.subcategory)) return false;
       if (excludeFacet !== 'brand' && state.brands.length && !state.brands.includes(p.brand)) return false;
@@ -126,7 +135,7 @@
 
   // Base scope for discovering available brands/subcategories in current view
   function basePool() {
-    return PRODUCTS.filter(p => {
+    return sourceProducts().filter(p => {
       if (state.category && p.category !== state.category) return false;
       if (state.subcategories.length && !state.subcategories.includes(p.subcategory)) return false;
       return true;
@@ -134,9 +143,10 @@
   }
 
   function categoryPool() {
+    const src = sourceProducts();
     return state.category
-      ? PRODUCTS.filter(p => p.category === state.category)
-      : PRODUCTS;
+      ? src.filter(p => p.category === state.category)
+      : src;
   }
 
   /* ---------- Render Dynamic Sidebar (with Live Facet Counts) ---------- */
@@ -261,6 +271,7 @@
     const chips = [];
     const add = (type, value, label) => chips.push({ type, value, label });
 
+    if (state.q) add('q', state.q, `Search: "${state.q}"`);
     state.genders.forEach(v => add('gender', v, labelForGender(v)));
     state.brands.forEach(v => add('brand', v, v));
     state.prices.forEach(v => add('price', v, PRICE_MAP[v] ? PRICE_MAP[v].label : v));
@@ -272,8 +283,8 @@
 
     chipsEl.hidden = chips.length === 0;
     chipsEl.innerHTML = chips.map(c => `
-      <button type="button" class="chip" data-remove-type="${c.type}" data-remove-val="${c.value.replace(/"/g, '&quot;')}">
-        ${c.label} <span aria-hidden="true">×</span>
+      <button type="button" class="chip" data-remove-type="${c.type}" data-remove-val="${esc(c.value)}">
+        ${esc(c.label)} <span aria-hidden="true">×</span>
       </button>`).join('');
   }
 
@@ -282,44 +293,49 @@
     const crumbs = [{ label: 'Home', href: 'index.html' }];
     let heading = 'All Products';
 
-    if (state.genders.length === 1) {
-      const gLabel = labelForGender(state.genders[0]);
-      crumbs.push({ label: gLabel, href: `catalog.html?gender=${state.genders[0]}` });
-      heading = `${gLabel}'s Collection`;
-    }
+    if (state.q) {
+      crumbs.push({ label: 'Search' }, { label: `"${state.q}"` });
+      heading = `Search results for "${state.q}"`;
+    } else {
+      if (state.genders.length === 1) {
+        const gLabel = labelForGender(state.genders[0]);
+        crumbs.push({ label: gLabel, href: `catalog.html?gender=${state.genders[0]}` });
+        heading = `${gLabel}'s Collection`;
+      }
 
-    if (state.category) {
-      const cLabel = labelForCategory(state.category);
-      crumbs.push({ label: cLabel, href: `catalog.html?category=${state.category}` });
-      heading = state.genders.length === 1 ? `${labelForGender(state.genders[0])}'s ${cLabel}` : cLabel;
-    }
+      if (state.category) {
+        const cLabel = labelForCategory(state.category);
+        crumbs.push({ label: cLabel, href: `catalog.html?category=${state.category}` });
+        heading = state.genders.length === 1 ? `${labelForGender(state.genders[0])}'s ${cLabel}` : cLabel;
+      }
 
-    if (state.subcategories.length === 1) {
-      const sLabel = labelForSubcategory(state.subcategories[0]);
-      crumbs.push({ label: sLabel });
-      heading = state.genders.length === 1 ? `${labelForGender(state.genders[0])}'s ${sLabel}` : sLabel;
-    } else if (state.subcategories.length > 1) {
-      crumbs.push({ label: `${state.subcategories.length} Subcategories` });
-    } else if (state.occasions.length === 1 && !state.category) {
-      crumbs.push({ label: 'Occasion' }, { label: state.occasions[0] });
-      heading = state.occasions[0];
-    } else if (state.brands.length === 1 && !state.category) {
-      crumbs.push({ label: 'Brands', href: 'brands.html' }, { label: state.brands[0] });
-      heading = state.brands[0];
-    } else if (crumbs.length === 1) {
-      crumbs.push({ label: 'All Products' });
-    }
+      if (state.subcategories.length === 1) {
+        const sLabel = labelForSubcategory(state.subcategories[0]);
+        crumbs.push({ label: sLabel });
+        heading = state.genders.length === 1 ? `${labelForGender(state.genders[0])}'s ${sLabel}` : sLabel;
+      } else if (state.subcategories.length > 1) {
+        crumbs.push({ label: `${state.subcategories.length} Subcategories` });
+      } else if (state.occasions.length === 1 && !state.category) {
+        crumbs.push({ label: 'Occasion' }, { label: state.occasions[0] });
+        heading = state.occasions[0];
+      } else if (state.brands.length === 1 && !state.category) {
+        crumbs.push({ label: 'Brands', href: 'brands.html' }, { label: state.brands[0] });
+        heading = state.brands[0];
+      } else if (crumbs.length === 1) {
+        crumbs.push({ label: 'All Products' });
+      }
 
-    if (state.category && state.brands.length === 1 && !state.subcategories.length) {
-      crumbs.push({ label: state.brands[0] });
-      heading = `${state.brands[0]} ${labelForCategory(state.category)}`;
+      if (state.category && state.brands.length === 1 && !state.subcategories.length) {
+        crumbs.push({ label: state.brands[0] });
+        heading = `${state.brands[0]} ${labelForCategory(state.category)}`;
+      }
     }
 
     breadcrumbEl.innerHTML = crumbs.map((c, idx) => {
       const isLast = idx === crumbs.length - 1;
       return isLast || !c.href
-        ? `<li aria-current="page">${c.label}</li>`
-        : `<li><a href="${c.href}">${c.label}</a></li>`;
+        ? `<li aria-current="page">${esc(c.label)}</li>`
+        : `<li><a href="${c.href}">${esc(c.label)}</a></li>`;
     }).join('');
 
     titleEl.textContent = heading;
@@ -330,6 +346,7 @@
   /* ---------- Sync URL cleanly ---------- */
   function syncUrl() {
     const next = new URLSearchParams();
+    if (state.q) next.set('q', state.q);
     if (state.category) next.set('category', state.category);
     state.subcategories.forEach(v => next.append('subcategory', v));
     state.brands.forEach(v => next.append('brand', v));
@@ -394,6 +411,30 @@
     updatePagination();
   }
 
+  function renderEmptyState() {
+    const charSvg = window.SearchEngine?.renderCharacterSvg
+      ? window.SearchEngine.renderCharacterSvg('empty')
+      : '';
+    const cats = window.SearchEngine?.CATEGORY_SUGGESTIONS || [
+      { label: 'Clothing', href: 'catalog.html?category=clothing' },
+      { label: 'Shoes', href: 'catalog.html?category=shoes' },
+      { label: 'Accessories', href: 'catalog.html?category=accessories' },
+      { label: 'Bags', href: 'catalog.html?category=bags' },
+    ];
+    const headline = state.q
+      ? `No matches found for "${state.q}"`
+      : 'No products match these filters.';
+
+    emptyEl.innerHTML = `
+      ${charSvg}
+      <p class="empty__title">${esc(headline)}</p>
+      <p class="empty__sub">Explore our departments or clear your active filters to start fresh.</p>
+      <div class="search-pills search-pills--center">
+        ${cats.map(c => `<a class="search-pill" href="${c.href}">${esc(c.label)}</a>`).join('')}
+      </div>
+      <button type="button" class="btn btn--dark empty__reset" id="empty-reset">Clear All</button>`;
+  }
+
   let fadeTimer;
   function render(animate = true) {
     currentList = filterProducts();
@@ -401,6 +442,7 @@
     updateHeader(currentList.length);
     renderChips();
     emptyEl.hidden = currentList.length > 0;
+    if (currentList.length === 0) renderEmptyState();
 
     const paint = () => {
       const initialSlice = currentList.slice(0, BATCH_SIZE);
@@ -455,6 +497,7 @@
   }
 
   function clearAll() {
+    state.q = '';
     state.category = '';
     state.subcategories = [];
     state.brands = [];
@@ -475,7 +518,8 @@
     const btn = e.target.closest('.chip');
     if (!btn) return;
     const { removeType: type, removeVal: val } = btn.dataset;
-    if (type.startsWith('attr:')) {
+    if (type === 'q') state.q = '';
+    else if (type.startsWith('attr:')) {
       const k = type.slice(5);
       state.attrs[k] = (state.attrs[k] || []).filter(x => x !== val);
     } else if (type === 'gender') state.genders = state.genders.filter(x => x !== val);
@@ -493,7 +537,9 @@
   sortEl.addEventListener('change', readSidebarState);
   loadMoreBtn?.addEventListener('click', appendNextBatch);
   document.getElementById('clear-filters').addEventListener('click', clearAll);
-  document.getElementById('empty-reset').addEventListener('click', clearAll);
+  emptyEl.addEventListener('click', e => {
+    if (e.target.closest('#empty-reset')) clearAll();
+  });
 
   // Mobile: show/hide filter panel
   const toggle = document.getElementById('filter-toggle');
