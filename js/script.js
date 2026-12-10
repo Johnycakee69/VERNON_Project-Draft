@@ -1,10 +1,9 @@
 /* ==========================================================
-   Beta — Shared site script (all pages)
+   Beta — Shared site script (all pages, Men's Editorial)
    Folder: js/script.js
-   1. Gender switcher (WOMEN | MEN)
-   2. Mega-menu + mobile menu (20-brand taxonomy)
-   3. Slide-out cart drawer (color + size + variant thumb in localStorage)
-   4. Shared Bellroy-style product card renderer + real-time swatch switching
+   1. Mega-menu + mobile menu (21-brand menswear taxonomy)
+   2. Slide-out cart drawer (color + size + variant thumb in localStorage)
+   3. Shared Bellroy-style product card renderer + real-time swatch switching
    ========================================================== */
 (() => {
   'use strict';
@@ -31,10 +30,10 @@
       ],
       brandTitle: 'Trending Brands',
       brands: ['UNIQLO', 'COS', 'Bellroy', 'New Balance'],
-      feature: {
-        men:   [['photo-1552374196-1ab2a1c593e8', 'Soft Tailoring'], ['photo-1617127365659-c47fa864d8bc', 'After Dark']],
-        women: [['photo-1529139574466-a303027c1d8b', 'Weekend Layers'], ['photo-1483985988355-763728e1935b', 'The Winter Edit']],
-      },
+      feature: [
+        ['photo-1552374196-1ab2a1c593e8', 'Soft Tailoring'],
+        ['photo-1617127365659-c47fa864d8bc', 'After Dark'],
+      ],
     },
     brand: {
       label: 'Brand',
@@ -56,10 +55,10 @@
       brandTitle: 'Category Specialists',
       brands: ['Bellroy', 'Seiko', 'Dr. Martens', 'Ray-Ban'],
       cta: { label: 'Full Brand Directory (A–Z) →', href: 'brands.html' },
-      feature: {
-        men:   [['photo-1441986300917-64674bd600d8', 'Explore All Brands'], ['photo-1580657018950-c7f7d6a6d990', 'Core Anchors']],
-        women: [['photo-1441986300917-64674bd600d8', 'Explore All Brands'], ['photo-1556905055-8f358a7a47b2', 'Specialty Labels']],
-      },
+      feature: [
+        ['photo-1441986300917-64674bd600d8', 'Explore All Brands'],
+        ['photo-1580657018950-c7f7d6a6d990', 'Core Anchors'],
+      ],
     },
     clothing: {
       label: 'Clothing',
@@ -71,10 +70,10 @@
         'Blazers & suits', 'Pants', 'Jeans', 'Shorts', 'Underwear & loungewear', 'Socks',
       ],
       brands: ['UNIQLO', 'COS', 'Polo Ralph Lauren', 'Carhartt WIP'],
-      feature: {
-        men:   [['photo-1603252109303-2751441dd157', 'The Shirt Shop'], ['photo-1591047139829-d91aecb6caea', 'Light Jackets']],
-        women: [['photo-1490481651871-ab68de25d43d', 'Everyday Staples'], ['photo-1585487000160-6ebcfceb0d03', 'Day Dresses']],
-      },
+      feature: [
+        ['photo-1603252109303-2751441dd157', 'The Shirt Shop'],
+        ['photo-1591047139829-d91aecb6caea', 'Light Jackets'],
+      ],
     },
     shoes: {
       label: 'Shoes',
@@ -82,10 +81,10 @@
       subTitle: 'Shoes',
       sub: ['Sneakers', 'Loafers & dress shoes', 'Slip-ons', 'Boots', 'Sandals & flip-flops'],
       brands: ['New Balance', 'Nike', 'Dr. Martens', 'Vans'],
-      feature: {
-        men:   [['photo-1549298916-b41d501d3772', 'Workwear Sneakers'], ['photo-1614252235316-8c857d38b5f4', 'Dress Shoes']],
-        women: [['photo-1595950653106-6c9ebd614d3a', 'Pastel Sneakers'], ['photo-1543163521-1bf539c55dd2', 'Statement Heels']],
-      },
+      feature: [
+        ['photo-1549298916-b41d501d3772', 'Everyday Sneakers'],
+        ['photo-1614252235316-8c857d38b5f4', 'Dress Shoes'],
+      ],
     },
     accessories: {
       label: 'Accessories',
@@ -93,10 +92,10 @@
       subTitle: 'Accessories',
       sub: ['Watches', 'Wallet & cardholders', 'Leather belts', 'Eyewear', 'Ties', 'Hat & caps', 'Jewelry', 'Scarves'],
       brands: ['Casio', 'Timex', 'Seiko', 'Ray-Ban'],
-      feature: {
-        men:   [['photo-1622434641406-a158123450f9', 'Chronographs'], ['photo-1572635196237-14b3f281503f', 'Classic Sunglasses']],
-        women: [['photo-1524592094714-0f0654e20314', 'Minimal Watches'], ['photo-1492707892479-7bc8d5a4ee93', 'Finishing Touches']],
-      },
+      feature: [
+        ['photo-1622434641406-a158123450f9', 'Chronographs'],
+        ['photo-1572635196237-14b3f281503f', 'Classic Sunglasses'],
+      ],
     },
     bags: {
       label: 'Bags',
@@ -104,10 +103,10 @@
       subTitle: 'Bags',
       sub: ['Backpacks', 'Crossbody bags', 'Travel bags', 'Laptop bags', 'Duffel bags'],
       brands: ['Bellroy', 'Herschel Supply Co.', 'Peak Design', 'Carhartt WIP'],
-      feature: {
-        men:   [['photo-1553062407-98eeb64c6a62', 'Daily Backpacks'], ['photo-1622560480605-d83c853bc5c3', 'Leather Goods']],
-        women: [['photo-1584917865442-de89df76afd3', 'Top-Handle Bags'], ['photo-1594223274512-ad4803739b7c', 'Work Bags']],
-      },
+      feature: [
+        ['photo-1553062407-98eeb64c6a62', 'Daily Backpacks'],
+        ['photo-1622560480605-d83c853bc5c3', 'Leather Carry'],
+      ],
     },
   };
 
@@ -127,20 +126,7 @@
       : `catalog.html?brand=${encoded}`;
   }
 
-  /* ---------- 1. Gender state ---------- */
-  const GENDER_KEY = 'store-gender';
-  let gender = localStorage.getItem(GENDER_KEY) || 'men';
-
-  const switchBtns = document.querySelectorAll('[data-gender-switch]');
-  function setGender(g) {
-    gender = g;
-    localStorage.setItem(GENDER_KEY, g);
-    switchBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.genderSwitch === g));
-    renderMenus();
-  }
-  switchBtns.forEach(b => b.addEventListener('click', () => setGender(b.dataset.genderSwitch)));
-
-  /* ---------- 2. Mega-menu (desktop) + accordion (mobile) ---------- */
+  /* ---------- 1. Mega-menu (desktop) + accordion (mobile) ---------- */
   function renderSubLists(key, c) {
     const items = c.sub.map(entry => subItem(key, entry));
     const link = item => `<li><a href="${item.href}">${item.name}</a></li>`;
@@ -160,7 +146,7 @@
     const isDept = DEPARTMENTS.includes(key);
     const featureHref = key === 'brand'
       ? 'brands.html'
-      : `catalog.html?${isDept ? `category=${key}&` : ''}gender=${gender}`;
+      : isDept ? `catalog.html?category=${key}` : 'catalog.html';
 
     return `
       <div class="mega__inner${c.cols === 2 ? ' mega__inner--split' : ''}">
@@ -174,7 +160,7 @@
           ${c.cta ? `<a class="mega__cta" href="${c.cta.href}">${c.cta.label}</a>` : ''}
         </div>
         <div class="mega__features">
-          ${c.feature[gender].map(([id, cap]) => `
+          ${c.feature.map(([id, cap]) => `
             <a class="mega__card" href="${featureHref}">
               <img src="${img(id, 500)}" alt="" loading="lazy">
               <span>${cap}</span>
@@ -209,7 +195,7 @@
     });
   }
 
-  setGender(gender);
+  renderMenus();
 
   /* ---------- 3. Cart drawer (supports color + size + variant image) ---------- */
   const CART_KEY = 'store-cart';

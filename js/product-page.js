@@ -24,7 +24,6 @@
 
   const labelForCat = c => CATEGORY_LABELS[c] || c;
   const labelForSub = s => SUBCATEGORY_LABELS[s] || s.replace(/-/g, ' ');
-  const labelForGender = g => (g === 'women' ? 'Women' : g === 'men' ? 'Men' : 'Unisex');
 
   /* ---------- Minimalist SVG Icons for the 2×3 Editorial Feature Grid ---------- */
   const ICONS = {
@@ -83,12 +82,9 @@
   /* ---------- 1. Breadcrumb & Core Product Info ---------- */
   const crumbs = [
     { label: 'Home', href: 'index.html' },
-    product.gender !== 'unisex'
-      ? { label: labelForGender(product.gender), href: `catalog.html?gender=${product.gender}` }
-      : null,
     { label: labelForCat(product.category), href: `catalog.html?category=${product.category}` },
     { label: labelForSub(product.subcategory), href: `catalog.html?category=${product.category}&subcategory=${product.subcategory}` },
-  ].filter(Boolean);
+  ];
 
   breadcrumbEl.innerHTML = crumbs
     .map(c => `<li><a href="${c.href}">${esc(c.label)}</a></li>`)

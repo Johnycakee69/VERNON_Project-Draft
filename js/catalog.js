@@ -23,7 +23,6 @@
 
   const labelForCategory = c => CATEGORY_LABELS[c] || c;
   const labelForSubcategory = s => SUBCATEGORY_LABELS[s] || s.replace(/-/g, ' ').replace(/\b\w/g, m => m.toUpperCase());
-  const labelForGender = g => (g === 'women' ? 'Women' : g === 'men' ? 'Men' : g);
 
   const PRICE_MAP = Object.fromEntries(SCHEMAS.universal.prices.map(p => [p.value, p]));
   const BATCH_SIZE = 24;
@@ -57,7 +56,6 @@
     prices: params.getAll('price').filter(Boolean),
     colors: params.getAll('color').filter(Boolean),
     occasions: params.getAll('occasion').filter(Boolean),
-    genders: params.getAll('gender').filter(Boolean),
     attrs: {}, // dynamic subcategory-specific filters: { collar: ['Button-Down'], ... }
     sort: params.get('sort') || 'featured',
   };
@@ -119,7 +117,6 @@
         if (!pColors.some(c => state.colors.includes(c))) return false;
       }
       if (excludeFacet !== 'occasion' && state.occasions.length && !p.occasions.some(o => state.occasions.includes(o))) return false;
-      if (excludeFacet !== 'gender' && state.genders.length && p.gender !== 'unisex' && !state.genders.includes(p.gender)) return false;
 
       // Subcategory-specific attributes
       for (const group of specificSchema) {
@@ -246,14 +243,6 @@
     });
     sections.push(renderFieldset('Occasion', occasionRows));
 
-    // Gender (compact 2-option filter when browsing across genders)
-    const genderFacetPool = filterByState('gender');
-    const genderRows = ['women', 'men'].map(g => {
-      const count = genderFacetPool.filter(p => p.gender === g || p.gender === 'unisex').length;
-      return checkboxRow('gender', g, labelForGender(g), count, state.genders.includes(g));
-    });
-    sections.push(renderFieldset('Gender', genderRows));
-
     filterGroupsEl.innerHTML = sections.join('');
     if (filterPanelEl) filterPanelEl.scrollTop = prevScroll;
   }
@@ -272,7 +261,6 @@
     const add = (type, value, label) => chips.push({ type, value, label });
 
     if (state.q) add('q', state.q, `Search: "${state.q}"`);
-    state.genders.forEach(v => add('gender', v, labelForGender(v)));
     state.brands.forEach(v => add('brand', v, v));
     state.prices.forEach(v => add('price', v, PRICE_MAP[v] ? PRICE_MAP[v].label : v));
     state.colors.forEach(v => add('color', v, v));
@@ -297,22 +285,16 @@
       crumbs.push({ label: 'Search' }, { label: `"${state.q}"` });
       heading = `Search results for "${state.q}"`;
     } else {
-      if (state.genders.length === 1) {
-        const gLabel = labelForGender(state.genders[0]);
-        crumbs.push({ label: gLabel, href: `catalog.html?gender=${state.genders[0]}` });
-        heading = `${gLabel}'s Collection`;
-      }
-
       if (state.category) {
         const cLabel = labelForCategory(state.category);
         crumbs.push({ label: cLabel, href: `catalog.html?category=${state.category}` });
-        heading = state.genders.length === 1 ? `${labelForGender(state.genders[0])}'s ${cLabel}` : cLabel;
+        heading = cLabel;
       }
 
       if (state.subcategories.length === 1) {
         const sLabel = labelForSubcategory(state.subcategories[0]);
         crumbs.push({ label: sLabel });
-        heading = state.genders.length === 1 ? `${labelForGender(state.genders[0])}'s ${sLabel}` : sLabel;
+        heading = sLabel;
       } else if (state.subcategories.length > 1) {
         crumbs.push({ label: `${state.subcategories.length} Subcategories` });
       } else if (state.occasions.length === 1 && !state.category) {
@@ -353,7 +335,6 @@
     state.prices.forEach(v => next.append('price', v));
     state.colors.forEach(v => next.append('color', v));
     state.occasions.forEach(v => next.append('occasion', v));
-    state.genders.forEach(v => next.append('gender', v));
     activeSpecificSchema().forEach(group => {
       (state.attrs[group.key] || []).forEach(v => next.append(group.key, v));
     });
@@ -470,7 +451,6 @@
     state.prices = data.getAll('price');
     state.colors = data.getAll('color');
     state.occasions = data.getAll('occasion');
-    state.genders = data.getAll('gender');
     state.sort = sortEl.value;
 
     // Collect active dynamic attributes
@@ -504,7 +484,6 @@
     state.prices = [];
     state.colors = [];
     state.occasions = [];
-    state.genders = [];
     state.attrs = {};
     state.sort = 'featured';
     sortEl.value = 'featured';
@@ -522,8 +501,7 @@
     else if (type.startsWith('attr:')) {
       const k = type.slice(5);
       state.attrs[k] = (state.attrs[k] || []).filter(x => x !== val);
-    } else if (type === 'gender') state.genders = state.genders.filter(x => x !== val);
-    else if (type === 'brand') state.brands = state.brands.filter(x => x !== val);
+    } else if (type === 'brand') state.brands = state.brands.filter(x => x !== val);
     else if (type === 'price') state.prices = state.prices.filter(x => x !== val);
     else if (type === 'color') state.colors = state.colors.filter(x => x !== val);
     else if (type === 'occasion') state.occasions = state.occasions.filter(x => x !== val);

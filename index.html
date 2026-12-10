@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beta — Clothing, Shoes, Bags &amp; Accessories</title>
-  <meta name="description" content="Considered clothing, shoes, bags and accessories from our curated multi-tier brand lineup — for women and men.">
+  <meta name="description" content="Considered menswear, footwear, bags and accessories from our curated multi-tier brand lineup.">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/script.js" defer></script>
   <script src="data/product-factory.js" defer></script>
@@ -20,13 +20,9 @@
 
 <!-- ========== HEADER (shared across index.html, catalog.html, brands.html) ========== -->
 <header class="site-header">
-  <!-- Utility strip: the single WOMEN | MEN switcher -->
+  <!-- Utility strip -->
   <div class="utility">
-    <div class="gender-switch" role="group" aria-label="Shopping for">
-      <button type="button" data-gender-switch="women" aria-pressed="false">Women</button>
-      <span class="divider" aria-hidden="true">|</span>
-      <button type="button" data-gender-switch="men" aria-pressed="true">Men</button>
-    </div>
+    <p class="utility__note">Complimentary shipping over $75 · 30-day returns</p>
     <div class="utility__links">
       <a href="#">Help</a>
       <a href="#">Stores</a>
@@ -70,22 +66,18 @@
 
 <main id="main">
 
-  <!-- ========== SPLIT HERO (Women left, Men right — matches switcher order) ========== -->
-  <section class="hero" aria-label="Shop by gender">
-    <article class="hero__half" id="women">
-      <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=75" alt="Woman in a pale blue coat carrying a leather crossbody bag">
+  <!-- ========== EDITORIAL MENSWEAR HERO ========== -->
+  <section class="hero" aria-label="Featured collection">
+    <article class="hero__half">
+      <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1800&q=80" alt="Man in a tailored navy suit, crisp white shirt, and brown leather shoes">
       <div class="hero__content">
-        <p class="eyebrow">Women</p>
-        <h1>Quiet style,<br>every day.</h1>
-        <a class="btn btn--light" href="catalog.html?gender=women">Shop Women</a>
-      </div>
-    </article>
-    <article class="hero__half" id="men">
-      <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&q=75" alt="Man in a navy suit, white shirt and brown leather shoes">
-      <div class="hero__content">
-        <p class="eyebrow">Men</p>
+        <p class="eyebrow">Men's Editorial · New Season</p>
         <h1>Built to last,<br>made to move.</h1>
-        <a class="btn btn--light" href="catalog.html?gender=men">Shop Men</a>
+        <p class="hero__sub">Considered clothing, footwear, timepieces, and everyday carry — curated across 21 iconic labels.</p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="catalog.html">Shop New Arrivals</a>
+          <a class="btn btn--ghost" href="brands.html">Explore Brands</a>
+        </div>
       </div>
     </article>
   </section>
@@ -150,7 +142,7 @@
       <p class="footer__tag">Clothing, shoes, bags and accessories — designed to be kept.</p>
     </div>
     <nav aria-label="Shop"><h4>Shop</h4>
-      <ul><li><a href="catalog.html?gender=women">Women</a></li><li><a href="catalog.html?gender=men">Men</a></li><li><a href="brands.html">Brand Directory</a></li><li><a href="catalog.html">All Products</a></li></ul></nav>
+      <ul><li><a href="catalog.html">New Arrivals</a></li><li><a href="catalog.html?category=clothing">Clothing</a></li><li><a href="catalog.html?category=shoes">Shoes</a></li><li><a href="catalog.html?category=bags">Bags</a></li><li><a href="brands.html">Brand Directory</a></li></ul></nav>
     <nav aria-label="Help"><h4>Help</h4>
       <ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Warranty</a></li><li><a href="#">Contact</a></li></ul></nav>
     <nav aria-label="Company"><h4>Company</h4>
