@@ -49,4 +49,22 @@
   );
 
   revealEls.forEach(el => observer.observe(el));
+
+  // Editorial Dispatch newsletter form confirmation
+  const dispatchForm = document.getElementById('dispatch-form');
+  const dispatchInput = document.getElementById('dispatch-email');
+  const dispatchStatus = document.getElementById('dispatch-status');
+  if (dispatchForm && dispatchInput && dispatchStatus) {
+    dispatchForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const val = dispatchInput.value.trim();
+      if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        dispatchStatus.textContent = 'Please enter a valid email address.';
+        dispatchInput.focus();
+        return;
+      }
+      dispatchStatus.textContent = 'Subscribed to the VERNON Editorial Dispatch.';
+      dispatchInput.value = '';
+    });
+  }
 })();

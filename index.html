@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VERNON — Clothing, Shoes, Bags &amp; Accessories</title>
   <meta name="description" content="VERNON — Considered menswear, footwear, bags and accessories from our curated multi-tier brand lineup.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/hero-frames/frame_001.webp" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/storefront-hero.css">
@@ -212,36 +215,51 @@
     </div>
   </section>
 
-  <!-- ========== SHOP BY OCCASION (Bellroy-style, edge-to-edge 3 × 2) ========== -->
+  <!-- ========== SHOP BY OCCASION (Stitch architectural 3 × 2 card grid) ========== -->
   <section class="occasions reveal-on-scroll" aria-labelledby="occasion-title">
-    <div class="section-head section-head--center">
-      <h2 id="occasion-title">Shop by Occasion</h2>
-      <p class="section-head__sub">Pieces chosen for where your day takes you.</p>
+    <div class="section-head">
+      <div class="section-head__group">
+        <p class="section-head__kicker">Curated Scenarios</p>
+        <h2 id="occasion-title">Shop by Occasion</h2>
+      </div>
+      <a class="link-arrow" href="catalog.html">View All Edits</a>
     </div>
 
     <div class="occasion-grid">
       <a class="tile" href="catalog.html?occasion=Work%20%26%20Office">
-        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=70" alt="Man buttoning a dark suit jacket" loading="lazy">
+        <span class="tile__media">
+          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=70" alt="Man buttoning a dark suit jacket" loading="lazy">
+        </span>
         <span class="tile__label">Work &amp; Office</span>
       </a>
       <a class="tile" href="catalog.html?occasion=Travel">
-        <img src="https://images.unsplash.com/photo-1559582798-678dfc71ccd8?auto=format&fit=crop&w=900&q=70" alt="Man in a camel coat carrying a leather duffel bag" loading="lazy">
+        <span class="tile__media">
+          <img src="https://images.unsplash.com/photo-1559582798-678dfc71ccd8?auto=format&fit=crop&w=900&q=70" alt="Man in a camel coat carrying a leather duffel bag" loading="lazy">
+        </span>
         <span class="tile__label">Travel</span>
       </a>
       <a class="tile" href="catalog.html?occasion=Everyday">
-        <img src="https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=900&q=70" alt="Man in a muted sweatshirt and jeans leaning on a wall" loading="lazy">
+        <span class="tile__media">
+          <img src="https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=900&q=70" alt="Man in a muted sweatshirt and jeans leaning on a wall" loading="lazy">
+        </span>
         <span class="tile__label">Everyday</span>
       </a>
       <a class="tile" href="catalog.html?occasion=Campus">
-        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=70" alt="Students studying together with laptops" loading="lazy">
+        <span class="tile__media">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=70" alt="Students studying together with laptops" loading="lazy">
+        </span>
         <span class="tile__label">Campus</span>
       </a>
       <a class="tile" href="catalog.html?occasion=Active%20%26%20Sport">
-        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=70" alt="Athlete lifting a barbell in a gym" loading="lazy">
+        <span class="tile__media">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=70" alt="Athlete lifting a barbell in a gym" loading="lazy">
+        </span>
         <span class="tile__label">Active &amp; Sport</span>
       </a>
       <a class="tile" href="catalog.html?occasion=Evening">
-        <img src="https://images.unsplash.com/photo-1600091166971-7f9faad6c1e2?auto=format&fit=crop&w=900&q=70" alt="Checked dinner jacket with bow tie on a tailor's mannequin" loading="lazy">
+        <span class="tile__media">
+          <img src="https://images.unsplash.com/photo-1600091166971-7f9faad6c1e2?auto=format&fit=crop&w=900&q=70" alt="Checked dinner jacket with bow tie on a tailor's mannequin" loading="lazy">
+        </span>
         <span class="tile__label">Evening</span>
       </a>
     </div>
@@ -250,35 +268,79 @@
   <!-- ========== TRENDING NOW (rendered with real-time Bellroy swatches by js/home.js) ========== -->
   <section class="trending reveal-on-scroll" id="trending" aria-labelledby="trending-title">
     <div class="section-head">
-      <h2 id="trending-title">Trending Now</h2>
-      <a class="link-arrow" href="catalog.html">View All →</a>
+      <div class="section-head__group">
+        <p class="section-head__kicker">Selected Pieces</p>
+        <h2 id="trending-title">Trending Now</h2>
+      </div>
+      <a class="link-arrow" href="catalog.html">Shop All Items</a>
     </div>
     <div class="product-grid" id="trending-grid"></div>
   </section>
 
-  <!-- ========== TRUST BAR ========== -->
+  <!-- ========== TRUST BAR (Stitch architectural gallery strip) ========== -->
   <section class="trust" aria-label="Our promises">
-    <div class="trust__item"><h3>Free Shipping</h3><p>On all orders over $75</p></div>
-    <div class="trust__item"><h3>30-Day Returns</h3><p>Changed your mind? No problem.</p></div>
-    <div class="trust__item"><h3>2-Year Warranty</h3><p>Built well, backed properly.</p></div>
+    <div class="trust__inner">
+      <div class="trust__item">
+        <svg class="trust__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z" />
+          <circle cx="5.5" cy="18.5" r="2.5" />
+          <circle cx="18.5" cy="18.5" r="2.5" />
+        </svg>
+        <div>
+          <h3>Complimentary Express Delivery</h3>
+          <p>Free tracked shipping on all orders over $75, dispatched within 24 hours.</p>
+        </div>
+      </div>
+      <div class="trust__item">
+        <svg class="trust__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+        <div>
+          <h3>Authenticated Craft</h3>
+          <p>Direct partnerships with heritage mills, tanneries, and technical ateliers.</p>
+        </div>
+      </div>
+      <div class="trust__item">
+        <svg class="trust__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <div>
+          <h3>30-Day Effortless Returns</h3>
+          <p>Prepaid courier pickup or in-store exchange at any VERNON flagship.</p>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
-<!-- ========== FOOTER ========== -->
+<!-- ========== FOOTER (Stitch deep obsidian #111111) ========== -->
 <footer class="footer">
   <div class="footer__grid">
     <div>
       <a href="index.html" class="logo">VERNON</a>
-      <p class="footer__tag">Clothing, shoes, bags and accessories — designed to be kept.</p>
+      <p class="footer__tag">Architectural menswear, technical carry, and everyday essentials curated for longevity.</p>
     </div>
     <nav aria-label="Shop"><h4>Shop</h4>
       <ul><li><a href="catalog.html">New Arrivals</a></li><li><a href="catalog.html?category=clothing">Clothing</a></li><li><a href="catalog.html?category=shoes">Shoes</a></li><li><a href="catalog.html?category=bags">Bags</a></li><li><a href="brands.html">Brand Directory</a></li></ul></nav>
-    <nav aria-label="Help"><h4>Help</h4>
-      <ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Warranty</a></li><li><a href="#">Contact</a></li></ul></nav>
-    <nav aria-label="Company"><h4>Company</h4>
-      <ul><li><a href="#">About</a></li><li><a href="#">Journal</a></li><li><a href="#">Careers</a></li><li><a href="#">Instagram</a></li></ul></nav>
+    <nav aria-label="Client Care"><h4>Client Care</h4>
+      <ul><li><a href="#">Shipping &amp; Returns</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Flagship Stores</a></li><li><a href="#">Contact Us</a></li></ul></nav>
+    <div>
+      <h4>Editorial Dispatch</h4>
+      <p class="footer__dispatch-copy">Receive seasonal lookbooks and private archive releases.</p>
+      <form class="footer__form" id="dispatch-form" novalidate>
+        <label for="dispatch-email" class="visually-hidden">Email address</label>
+        <input class="footer__input" id="dispatch-email" type="email" placeholder="Email address" required>
+        <button class="footer__submit" type="submit">Join</button>
+      </form>
+      <p class="footer__dispatch-status" id="dispatch-status" aria-live="polite"></p>
+    </div>
   </div>
-  <p class="footer__legal">© 2026 VERNON. All rights reserved.</p>
+  <div class="footer__legal-row">
+    <p class="footer__legal">© 2026 VERNON Menswear. All rights reserved.</p>
+    <span>Men's Editorial Storefront</span>
+  </div>
 </footer>
 
 <!-- ========== CART DRAWER ========== -->

@@ -347,12 +347,16 @@
         <a class="product__media product__link" href="${href}">
           <img src="${esc(first.images[0])}" alt="${esc(p.alt || `${p.brand} ${p.name}`)}" loading="lazy" style="filter:${esc(first.toneFilter || 'none')}">
         </a>
-        <p class="product__brand">${esc(p.brand)}</p>
-        <h3><a class="product__link" href="${href}">${esc(p.name)}</a></h3>
-        <p class="price">${money(p.price)}</p>
-        ${swatchesHtml}
-        ${metaText ? `<p class="product__meta">${esc(metaText)}</p>` : ''}
-        ${showQuickAdd ? '<button type="button" class="btn btn--dark add-to-cart">Add to Bag</button>' : ''}
+        <div class="product__body">
+          <p class="product__brand">${esc(p.brand)}</p>
+          <h3><a class="product__link" href="${href}">${esc(p.name)}</a></h3>
+          <div class="product__row">
+            ${swatchesHtml || '<span></span>'}
+            <p class="price">${money(p.price)}</p>
+          </div>
+          ${metaText ? `<p class="product__meta">${esc(metaText)}</p>` : ''}
+          ${showQuickAdd ? '<button type="button" class="btn btn--dark add-to-cart">Add to Bag</button>' : ''}
+        </div>
       </article>`;
   }
 
