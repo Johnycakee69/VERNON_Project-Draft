@@ -97,12 +97,14 @@
   document.title = `${product.brand} ${product.name} — Beta`;
 
   /* ---------- 2. Interactive Gallery & Color Switching (Bellroy Style) ---------- */
-  function swapMainPhoto(src, alt) {
+  function swapMainPhoto(src, alt, tone = 'none') {
+    mainImgEl.style.filter = tone;
     if (mainImgEl.src === src) return;
     mainImgEl.classList.add('is-swapping');
     setTimeout(() => {
       mainImgEl.src = src;
       mainImgEl.alt = alt;
+      mainImgEl.style.filter = tone;
       mainImgEl.classList.remove('is-swapping');
     }, 110);
   }
@@ -110,13 +112,15 @@
   function renderGallery() {
     const v = product.variants[activeVariantIdx];
     const altBase = `${product.brand} ${product.name} in ${v.colorName}`;
+    const tone = v.toneFilter || 'none';
 
-    // Swap main image
+    // Swap main image + apply colorway tonal grade
     if (!mainImgEl.getAttribute('src')) {
       mainImgEl.src = v.images[0];
       mainImgEl.alt = altBase;
+      mainImgEl.style.filter = tone;
     } else {
-      swapMainPhoto(v.images[0], altBase);
+      swapMainPhoto(v.images[0], altBase, tone);
     }
 
     // Update material & color text
@@ -125,7 +129,7 @@
     // Render gallery thumbnails for active colorway
     thumbsEl.innerHTML = v.images.map((src, i) => `
       <button type="button" class="pdp-thumb${i === 0 ? ' is-active' : ''}" data-thumb-src="${esc(src)}" aria-label="View angle ${i + 1}">
-        <img src="${esc(src)}" alt="${esc(altBase)} — view ${i + 1}">
+        <img src="${esc(src)}" alt="${esc(altBase)} — view ${i + 1}" style="filter:${esc(tone)}">
       </button>`).join('');
 
     // Highlight active color card
@@ -139,7 +143,7 @@
   function renderColorCards() {
     colorCardsEl.innerHTML = product.variants.map((v, i) => `
       <button type="button" class="color-card${i === activeVariantIdx ? ' is-active' : ''}" data-variant-idx="${i}" aria-pressed="${i === activeVariantIdx}">
-        <span class="color-card__img"><img src="${esc(v.images[0])}" alt=""></span>
+        <span class="color-card__img"><img src="${esc(v.images[0])}" alt="" style="filter:${esc(v.toneFilter || 'none')}"></span>
         <span class="color-card__name">
           <span class="color-card__dot" style="background:${esc(v.hex)}" aria-hidden="true"></span>
           ${esc(v.colorName)}
@@ -166,7 +170,7 @@
     const btn = e.target.closest('.pdp-thumb');
     if (!btn) return;
     const v = product.variants[activeVariantIdx];
-    swapMainPhoto(btn.dataset.thumbSrc, `${product.brand} ${product.name} in ${v.colorName}`);
+    swapMainPhoto(btn.dataset.thumbSrc, `${product.brand} ${product.name} in ${v.colorName}`, v.toneFilter || 'none');
     thumbsEl.querySelectorAll('.pdp-thumb').forEach(t => t.classList.toggle('is-active', t === btn));
   });
 

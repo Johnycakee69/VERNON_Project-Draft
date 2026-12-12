@@ -7,45 +7,45 @@
 (() => {
   'use strict';
 
-  const img = (id, w = 800) =>
-    `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
+  const img = (id, w = 800, crop = 'center') =>
+    `https://images.unsplash.com/${id}?auto=format&fit=crop&crop=${crop}&w=${w}&q=75`;
 
-  /* ---------- Color swatch palette (name -> hex & universal filter bucket) ---------- */
+  /* ---------- Color swatch palette (name -> hex, filter bucket, real-photo tone grade & color group) ---------- */
   const COLOR_MAP = {
-    Black:       { hex: '#191919', bucket: 'Black' },
-    Obsidian:    { hex: '#232426', bucket: 'Black' },
-    Charcoal:    { hex: '#3e4247', bucket: 'Grey' },
-    Slate:       { hex: '#5f6770', bucket: 'Grey' },
-    Ash:         { hex: '#9ea3a8', bucket: 'Grey' },
-    Grey:        { hex: '#8e9299', bucket: 'Grey' },
-    Silver:      { hex: '#c7ccd1', bucket: 'Grey' },
-    White:       { hex: '#f8f8f6', bucket: 'White' },
-    Chalk:       { hex: '#f1eee8', bucket: 'White' },
-    Ivory:       { hex: '#f4efe6', bucket: 'White' },
-    Navy:        { hex: '#1f304d', bucket: 'Navy' },
-    Midnight:    { hex: '#182438', bucket: 'Navy' },
-    Indigo:      { hex: '#2c4168', bucket: 'Navy' },
-    Blue:        { hex: '#5c85b8', bucket: 'Blue' },
-    'Sky Blue':  { hex: '#8cb3d9', bucket: 'Blue' },
-    Chambray:    { hex: '#6c8cad', bucket: 'Blue' },
-    Teal:        { hex: '#1e6972', bucket: 'Blue' },
-    Everglade:   { hex: '#284a40', bucket: 'Multi' },
-    Olive:       { hex: '#596348', bucket: 'Multi' },
-    Sage:        { hex: '#889982', bucket: 'Multi' },
-    Beige:       { hex: '#d7c8b2', bucket: 'Beige' },
-    Sand:        { hex: '#d9ccb8', bucket: 'Beige' },
-    Stone:       { hex: '#c8c0b4', bucket: 'Beige' },
-    Khaki:       { hex: '#b6a485', bucket: 'Beige' },
-    Camel:       { hex: '#b88b58', bucket: 'Brown' },
-    Tan:         { hex: '#a8754b', bucket: 'Brown' },
-    Cognac:      { hex: '#8c4f2b', bucket: 'Brown' },
-    Caramel:     { hex: '#9c6239', bucket: 'Brown' },
-    Brown:       { hex: '#6b472e', bucket: 'Brown' },
-    Espresso:    { hex: '#3d2a1e', bucket: 'Brown' },
-    Terracotta:  { hex: '#b85d3d', bucket: 'Multi' },
-    Burgundy:    { hex: '#6d2534', bucket: 'Multi' },
-    Gold:        { hex: '#d4af5a', bucket: 'Beige' },
-    Multi:       { hex: 'linear-gradient(135deg,#2f6f5e 0%,#e2a856 50%,#314b7a 100%)', bucket: 'Multi' },
+    Black:       { hex: '#191919', bucket: 'Black', group: 'dark',  tone: 'brightness(0.84) contrast(1.14) saturate(0.75)' },
+    Obsidian:    { hex: '#232426', bucket: 'Black', group: 'dark',  tone: 'brightness(0.86) contrast(1.12) saturate(0.78)' },
+    Charcoal:    { hex: '#3e4247', bucket: 'Grey',  group: 'dark',  tone: 'brightness(0.92) contrast(1.06) saturate(0.65)' },
+    Slate:       { hex: '#5f6770', bucket: 'Grey',  group: 'cool',  tone: 'brightness(0.95) contrast(1.04) saturate(0.72)' },
+    Ash:         { hex: '#9ea3a8', bucket: 'Grey',  group: 'light', tone: 'brightness(1.04) contrast(0.98) saturate(0.65)' },
+    Grey:        { hex: '#8e9299', bucket: 'Grey',  group: 'light', tone: 'brightness(1.00) contrast(1.02) saturate(0.62)' },
+    Silver:      { hex: '#c7ccd1', bucket: 'Grey',  group: 'light', tone: 'brightness(1.06) contrast(1.04) saturate(0.55)' },
+    White:       { hex: '#f8f8f6', bucket: 'White', group: 'light', tone: 'brightness(1.08) contrast(0.98) saturate(0.85)' },
+    Chalk:       { hex: '#f1eee8', bucket: 'White', group: 'light', tone: 'brightness(1.06) contrast(0.97) sepia(0.08)' },
+    Ivory:       { hex: '#f4efe6', bucket: 'White', group: 'light', tone: 'brightness(1.05) contrast(0.97) sepia(0.12)' },
+    Navy:        { hex: '#1f304d', bucket: 'Navy',  group: 'cool',  tone: 'brightness(0.90) contrast(1.08) hue-rotate(-8deg) saturate(1.05)' },
+    Midnight:    { hex: '#182438', bucket: 'Navy',  group: 'dark',  tone: 'brightness(0.85) contrast(1.12) hue-rotate(-10deg) saturate(1.02)' },
+    Indigo:      { hex: '#2c4168', bucket: 'Navy',  group: 'cool',  tone: 'brightness(0.93) contrast(1.06) hue-rotate(-6deg) saturate(1.12)' },
+    Blue:        { hex: '#5c85b8', bucket: 'Blue',  group: 'cool',  tone: 'brightness(1.00) contrast(1.02) hue-rotate(-4deg) saturate(1.10)' },
+    'Sky Blue':  { hex: '#8cb3d9', bucket: 'Blue',  group: 'light', tone: 'brightness(1.05) contrast(0.99) hue-rotate(-6deg) saturate(1.08)' },
+    Chambray:    { hex: '#6c8cad', bucket: 'Blue',  group: 'cool',  tone: 'brightness(1.01) contrast(1.00) saturate(0.95)' },
+    Teal:        { hex: '#1e6972', bucket: 'Blue',  group: 'cool',  tone: 'brightness(0.95) contrast(1.06) hue-rotate(14deg) saturate(1.15)' },
+    Everglade:   { hex: '#284a40', bucket: 'Multi', group: 'earth', tone: 'brightness(0.92) contrast(1.08) hue-rotate(24deg) saturate(1.06)' },
+    Olive:       { hex: '#596348', bucket: 'Multi', group: 'earth', tone: 'brightness(0.95) contrast(1.04) sepia(0.22) hue-rotate(28deg) saturate(1.05)' },
+    Sage:        { hex: '#889982', bucket: 'Multi', group: 'earth', tone: 'brightness(1.02) contrast(0.98) sepia(0.14) hue-rotate(34deg) saturate(0.92)' },
+    Beige:       { hex: '#d7c8b2', bucket: 'Beige', group: 'earth', tone: 'brightness(1.04) contrast(0.97) sepia(0.22) saturate(0.95)' },
+    Sand:        { hex: '#d9ccb8', bucket: 'Beige', group: 'earth', tone: 'brightness(1.05) contrast(0.96) sepia(0.24) saturate(0.92)' },
+    Stone:       { hex: '#c8c0b4', bucket: 'Beige', group: 'light', tone: 'brightness(1.03) contrast(0.98) sepia(0.16) saturate(0.84)' },
+    Khaki:       { hex: '#b6a485', bucket: 'Beige', group: 'earth', tone: 'brightness(1.00) contrast(1.00) sepia(0.28) saturate(1.00)' },
+    Camel:       { hex: '#b88b58', bucket: 'Brown', group: 'earth', tone: 'brightness(0.98) contrast(1.03) sepia(0.36) saturate(1.12)' },
+    Tan:         { hex: '#a8754b', bucket: 'Brown', group: 'earth', tone: 'brightness(0.96) contrast(1.04) sepia(0.38) saturate(1.14)' },
+    Cognac:      { hex: '#8c4f2b', bucket: 'Brown', group: 'earth', tone: 'brightness(0.92) contrast(1.08) sepia(0.42) saturate(1.18)' },
+    Caramel:     { hex: '#9c6239', bucket: 'Brown', group: 'earth', tone: 'brightness(0.95) contrast(1.05) sepia(0.38) saturate(1.16)' },
+    Brown:       { hex: '#6b472e', bucket: 'Brown', group: 'earth', tone: 'brightness(0.90) contrast(1.08) sepia(0.36) saturate(1.06)' },
+    Espresso:    { hex: '#3d2a1e', bucket: 'Brown', group: 'dark',  tone: 'brightness(0.84) contrast(1.12) sepia(0.30) saturate(0.96)' },
+    Terracotta:  { hex: '#b85d3d', bucket: 'Multi', group: 'earth', tone: 'brightness(0.96) contrast(1.06) sepia(0.35) hue-rotate(-14deg) saturate(1.24)' },
+    Burgundy:    { hex: '#6d2534', bucket: 'Multi', group: 'dark',  tone: 'brightness(0.88) contrast(1.10) sepia(0.24) hue-rotate(-26deg) saturate(1.22)' },
+    Gold:        { hex: '#d4af5a', bucket: 'Beige', group: 'earth', tone: 'brightness(1.02) contrast(1.04) sepia(0.34) saturate(1.18)' },
+    Multi:       { hex: 'linear-gradient(135deg,#2f6f5e 0%,#e2a856 50%,#314b7a 100%)', bucket: 'Multi', group: 'cool', tone: 'contrast(1.04) saturate(1.08)' },
   };
 
   /* ---------- Verified Unsplash gallery pools per subcategory ---------- */
@@ -68,14 +68,16 @@
       'photo-1574180566232-aaad1b5b8450', 'photo-1576871337622-98d48d1cf531',
     ],
     polos: [
-      'photo-1586363104862-3a5e2ab60d99', 'photo-1472099645785-5658abf4ff4e',
-      'photo-1589310243389-96a5483213a8', 'photo-1604695573706-53170668f6a6',
-      'photo-1588359348347-9bc6cbbb689e', 'photo-1603252109303-2751441dd157',
+      'photo-1589514721620-87cad05b04e6', 'photo-1586363104862-3a5e2ab60d99',
+      'photo-1472099645785-5658abf4ff4e', 'photo-1589310243389-96a5483213a8',
+      'photo-1604695573706-53170668f6a6', 'photo-1588359348347-9bc6cbbb689e',
+      'photo-1603252109303-2751441dd157', 'photo-1622445275463-afa2ab738c34',
     ],
     'hoodies-sweatshirts': [
       'photo-1620799140408-edc6dcb6d633', 'photo-1550246140-29f40b909e5a',
       'photo-1578681994506-b8f463449011', 'photo-1516826957135-700dedea698c',
-      'photo-1515886657613-9f3515b0c78f', 'photo-1571455786673-9d9d6c194f90',
+      'photo-1546689188-14ec534d258e', 'photo-1571455786673-9d9d6c194f90',
+      'photo-1556905055-8f358a7a47b2', 'photo-1564584217132-2271feaeb3c5',
     ],
     'knitwear-cardigans': [
       'photo-1611911813383-67769b37a149', 'photo-1580331451062-99ff652288d7',
@@ -117,21 +119,26 @@
       'photo-1556905055-8f358a7a47b2', 'photo-1560769629-975ec94e6a86',
     ],
     sneakers: [
-      'photo-1560769629-975ec94e6a86', 'photo-1549298916-b41d501d3772',
-      'photo-1600185365483-26d7a4cc7519', 'photo-1595950653106-6c9ebd614d3a',
-      'photo-1491553895911-0055eca6402d', 'photo-1542291026-7eec264c27ff',
+      'photo-1714396239546-f2f913567a19', 'photo-1560769629-975ec94e6a86',
+      'photo-1549298916-b41d501d3772', 'photo-1600185365483-26d7a4cc7519',
+      'photo-1595950653106-6c9ebd614d3a', 'photo-1491553895911-0055eca6402d',
+      'photo-1542291026-7eec264c27ff', 'photo-1552346154-21d32810aba3',
+      'photo-1613017393480-4886d9e4a3b6',
     ],
     'loafers-dress-shoes': [
-      'photo-1614252235316-8c857d38b5f4', 'photo-1490114538077-0a7f8cb49891',
-      'photo-1593030761757-71fae45fa0e7', 'photo-1617137968427-85924c800a22',
+      'photo-1614252235316-8c857d38b5f4', 'photo-1732257119847-4449c364c0fd',
+      'photo-1490114538077-0a7f8cb49891', 'photo-1593030761757-71fae45fa0e7',
+      'photo-1617137968427-85924c800a22',
     ],
     'slip-ons': [
       'photo-1595950653106-6c9ebd614d3a', 'photo-1549298916-b41d501d3772',
       'photo-1560769629-975ec94e6a86', 'photo-1491553895911-0055eca6402d',
+      'photo-1552346154-21d32810aba3', 'photo-1714396239546-f2f913567a19',
     ],
     boots: [
-      'photo-1614252235316-8c857d38b5f4', 'photo-1490114538077-0a7f8cb49891',
-      'photo-1617114919297-3c8ddb01f599', 'photo-1551028719-00167b16eac5',
+      'photo-1638247025967-b4e38f787b76', 'photo-1777987601423-f350ac29b3e9',
+      'photo-1556004583-d2aaffbba592', 'photo-1614252235316-8c857d38b5f4',
+      'photo-1490114538077-0a7f8cb49891', 'photo-1617114919297-3c8ddb01f599',
     ],
     'sandals-flip-flops': [
       'photo-1525507119028-ed4c629a60a3', 'photo-1595950653106-6c9ebd614d3a',
@@ -140,7 +147,7 @@
     watches: [
       'photo-1524592094714-0f0654e20314', 'photo-1622434641406-a158123450f9',
       'photo-1547996160-81dfa63595aa', 'photo-1523275335684-37898b6baf30',
-      'photo-1509941943102-10c232535736',
+      'photo-1509941943102-10c232535736', 'photo-1792553347402-789d5e056977',
     ],
     'wallet-cardholders': [
       'photo-1544441893-675973e31985', 'photo-1492707892479-7bc8d5a4ee93',
@@ -151,8 +158,8 @@
       'photo-1604695573706-53170668f6a6', 'photo-1593030761757-71fae45fa0e7',
     ],
     eyewear: [
-      'photo-1572635196237-14b3f281503f', 'photo-1473496169904-658ba7c44d8a',
-      'photo-1492707892479-7bc8d5a4ee93', 'photo-1529139574466-a303027c1d8b',
+      'photo-1511499767150-a48a237f0083', 'photo-1572635196237-14b3f281503f',
+      'photo-1473496169904-658ba7c44d8a', 'photo-1492707892479-7bc8d5a4ee93',
     ],
     ties: [
       'photo-1598033129183-c4f50c736f10', 'photo-1598032895397-b9472444bf93',
@@ -394,19 +401,38 @@
       spec.subcategory === 'watches' ? 'watches' : 'one-size'
     );
 
-    // Build 2–4 rich color variants, each with 3–4 verified gallery images
+    // Build 2–4 rich color variants using 100% real-life Unsplash photography
+    // with distinct primary photos, varied focal crops, and calibrated colorway tonal grading
+    const CROPS = ['center', 'faces,top', 'entropy', 'edges'];
     const rawColors = spec.variants || ['Black', 'Navy', 'Chalk'];
+    const usedPrimaries = new Set();
+
     const variants = rawColors.map((entry, vIdx) => {
       const isObj = typeof entry === 'object';
       const colorName = isObj ? entry.colorName : entry;
-      const info = COLOR_MAP[colorName] || { hex: '#555555', bucket: 'Grey' };
-      const primaryId = (isObj && entry.photo)
+      const info = COLOR_MAP[colorName] || { hex: '#555555', bucket: 'Grey', group: 'cool', tone: 'none' };
+      const hex = (isObj && entry.hex) || info.hex;
+      const materialLabel = (isObj && entry.materialLabel) || spec.material || 'Premium Everyday Textile';
+
+      // Pick a distinct primary real photo for each color variant (never duplicating another swatch on the same card)
+      let primaryId = (isObj && entry.photo)
         ? entry.photo
         : (vIdx === 0 && spec.photo)
           ? spec.photo
-          : pool[(counter + vIdx) % pool.length];
+          : pool[(counter + vIdx * 3) % pool.length];
 
-      // Assemble 4 distinct gallery frames for this colorway
+      if (usedPrimaries.has(primaryId) && pool.length > usedPrimaries.size) {
+        for (let offset = 1; offset <= pool.length; offset++) {
+          const altId = pool[(counter + vIdx + offset) % pool.length];
+          if (!usedPrimaries.has(altId)) {
+            primaryId = altId;
+            break;
+          }
+        }
+      }
+      usedPrimaries.add(primaryId);
+
+      // Assemble 4 distinct real-life gallery photos for this colorway
       const startIdx = Math.max(0, pool.indexOf(primaryId));
       const galleryIds = [primaryId];
       for (let step = 1; galleryIds.length < 4 && step <= pool.length; step++) {
@@ -416,10 +442,11 @@
 
       return {
         colorName,
-        hex: (isObj && entry.hex) || info.hex,
+        hex,
         filterColor: info.bucket,
-        materialLabel: (isObj && entry.materialLabel) || spec.material || 'Premium Everyday Textile',
-        images: galleryIds.map(id => img(id, 800)),
+        toneFilter: info.tone || 'none',
+        materialLabel,
+        images: galleryIds.map((id, gIdx) => img(id, 800, CROPS[(counter + vIdx + gIdx) % CROPS.length])),
       };
     });
 
@@ -432,7 +459,7 @@
       id: spec.id,
       name: spec.name,
       brand: spec.brand,
-      gender: spec.gender || 'unisex',
+      gender: spec.gender || 'men',
       category: spec.category,
       subcategory: spec.subcategory,
       occasions: spec.occasions || ['Everyday'],

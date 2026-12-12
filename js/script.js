@@ -325,6 +325,7 @@
               class="card-swatch${idx === 0 ? ' is-active' : ''}"
               data-swatch-img="${esc(v.images[0])}"
               data-swatch-color="${esc(v.colorName)}"
+              data-swatch-tone="${esc(v.toneFilter || 'none')}"
               aria-label="${esc(v.colorName)}"
               aria-pressed="${idx === 0}"
               title="${esc(v.colorName)}"
@@ -344,7 +345,7 @@
         data-src="${esc(first.images[0])}"
       >
         <a class="product__media product__link" href="${href}">
-          <img src="${esc(first.images[0])}" alt="${esc(p.alt || `${p.brand} ${p.name}`)}" loading="lazy">
+          <img src="${esc(first.images[0])}" alt="${esc(p.alt || `${p.brand} ${p.name}`)}" loading="lazy" style="filter:${esc(first.toneFilter || 'none')}">
         </a>
         <p class="product__brand">${esc(p.brand)}</p>
         <h3><a class="product__link" href="${href}">${esc(p.name)}</a></h3>
@@ -360,12 +361,16 @@
     if (!card) return;
     const nextImg = btn.dataset.swatchImg;
     const nextColor = btn.dataset.swatchColor;
+    const nextTone = btn.dataset.swatchTone || 'none';
     const imgEl = card.querySelector('.product__media img');
 
-    if (imgEl && imgEl.src !== nextImg) {
-      imgEl.classList.add('is-fading');
-      imgEl.src = nextImg;
-      requestAnimationFrame(() => imgEl.classList.remove('is-fading'));
+    if (imgEl) {
+      if (imgEl.src !== nextImg) {
+        imgEl.classList.add('is-fading');
+        imgEl.src = nextImg;
+        requestAnimationFrame(() => imgEl.classList.remove('is-fading'));
+      }
+      imgEl.style.filter = nextTone;
     }
 
     card.dataset.color = nextColor;
