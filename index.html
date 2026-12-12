@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Beta — Clothing, Shoes, Bags &amp; Accessories</title>
-  <meta name="description" content="Considered menswear, footwear, bags and accessories from our curated multi-tier brand lineup.">
+  <title>VERNON — Clothing, Shoes, Bags &amp; Accessories</title>
+  <meta name="description" content="VERNON — Considered menswear, footwear, bags and accessories from our curated multi-tier brand lineup.">
+  <link rel="preload" as="image" href="assets/hero-frames/frame_001.webp" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/storefront-hero.css">
   <script src="js/script.js" defer></script>
+  <script src="js/storefront-hero.js" defer></script>
   <script src="data/product-factory.js" defer></script>
   <script src="data/featured-products.js" defer></script>
   <script src="data/catalog-builder.js" defer></script>
@@ -14,9 +17,9 @@
   <script src="js/search.js" defer></script>
   <script src="js/home.js" defer></script>
 </head>
-<body>
+<body class="home-page" data-hero-state="top">
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#store-interior">Skip to content</a>
 
 <!-- ========== HEADER (shared across index.html, catalog.html, brands.html) ========== -->
 <header class="site-header">
@@ -30,7 +33,7 @@
   </div>
 
   <nav class="nav" aria-label="Main"> 
-    <a href="index.html" class="logo">Beta</a>
+    <a href="index.html" class="logo">VERNON</a>
 
     <!-- 6 core categories; each .mega panel is filled by js/script.js -->
     <ul class="nav__links">
@@ -66,24 +69,151 @@
 
 <main id="main">
 
-  <!-- ========== EDITORIAL MENSWEAR HERO ========== -->
-  <section class="hero" aria-label="Featured collection">
-    <article class="hero__half">
-      <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1800&q=80" alt="Man in a tailored navy suit, crisp white shirt, and brown leather shoes">
-      <div class="hero__content">
-        <p class="eyebrow">Men's Editorial · New Season</p>
-        <h1>Built to last,<br>made to move.</h1>
-        <p class="hero__sub">Considered clothing, footwear, timepieces, and everyday carry — curated across 21 iconic labels.</p>
-        <div class="hero__actions">
-          <a class="btn btn--light" href="catalog.html">Shop New Arrivals</a>
-          <a class="btn btn--ghost" href="brands.html">Explore Brands</a>
+  <!-- ========== 3D SCROLL-SCRUBBED STOREFRONT HERO (VERNON) ========== -->
+  <section
+    class="storefront-hero"
+    data-storefront-hero
+    data-frame-count="90"
+    data-frame-base="assets/hero-frames/frame_"
+    data-frame-ext=".webp"
+    aria-label="VERNON Flagship Storefront Entrance"
+  >
+    <div class="storefront-hero__stage" data-hero-stage>
+      <canvas
+        class="storefront-hero__canvas"
+        data-hero-canvas
+        role="img"
+        aria-label="Interactive 3D architectural entrance to the VERNON flagship boutique"
+      ></canvas>
+
+      <noscript>
+        <img
+          class="storefront-hero__noscript-img"
+          src="assets/hero-frames/frame_001.webp"
+          alt="VERNON architectural flagship storefront facade"
+        >
+      </noscript>
+
+      <!-- Minimal Bellroy-inspired scroll cue (fades smoothly over first 15% of scroll) -->
+      <div class="storefront-hero__cue-wrap" data-hero-cue aria-hidden="true">
+        <div class="storefront-hero__cue">
+          <span class="storefront-hero__cue-label">Scroll to enter</span>
+          <span class="storefront-hero__cue-stem"></span>
+          <svg class="storefront-hero__cue-chevron" viewBox="0 0 14 8">
+            <path d="M1 1l6 6 6-6" />
+          </svg>
         </div>
       </div>
-    </article>
+
+      <!-- Subtle quick-skip button for repeat visitors & keyboard accessibility -->
+      <button type="button" class="storefront-hero__skip" data-hero-skip aria-label="Skip storefront entrance animation">
+        <span>Enter</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 3v10M4 9l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <!-- Sunlit #F6F6F6 interior gallery wall editorial reveal -->
+      <div class="storefront-hero__reveal" data-hero-reveal aria-hidden="true">
+        <div class="storefront-hero__reveal-inner">
+          <p class="storefront-hero__eyebrow">VERNON · Flagship Collection</p>
+          <h1 class="storefront-hero__title">Built to last,<br>made to move.</h1>
+          <p class="storefront-hero__sub">Considered clothing, footwear, timepieces, and everyday carry — curated across 21 iconic labels.</p>
+          <div class="storefront-hero__actions">
+            <a class="btn btn--dark" href="catalog.html">Shop New Arrivals</a>
+            <a class="btn btn--outline-dark" href="brands.html">Explore Brands</a>
+          </div>
+          <nav class="storefront-hero__depts" aria-label="Flagship departments">
+            <a href="catalog.html?category=clothing">Clothing</a>
+            <a href="catalog.html?category=shoes">Footwear</a>
+            <a href="catalog.html?category=bags">Everyday Carry</a>
+            <a href="catalog.html?category=accessories">Timepieces &amp; Accessories</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Whisper-thin scroll progress hairline -->
+      <div class="storefront-hero__progress" data-hero-progress aria-hidden="true">
+        <div class="storefront-hero__progress-bar" data-hero-progress-bar></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reduced-motion editorial welcome (shown only when prefers-reduced-motion: reduce) -->
+  <section class="storefront-fallback-welcome" aria-label="VERNON Flagship Collection">
+    <div class="storefront-hero__reveal-inner">
+      <p class="storefront-hero__eyebrow">VERNON · Flagship Collection</p>
+      <h1 class="storefront-hero__title">Built to last,<br>made to move.</h1>
+      <p class="storefront-hero__sub">Considered clothing, footwear, timepieces, and everyday carry — curated across 21 iconic labels.</p>
+      <div class="storefront-hero__actions">
+        <a class="btn btn--dark" href="catalog.html">Shop New Arrivals</a>
+        <a class="btn btn--outline-dark" href="brands.html">Explore Brands</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CURATED DEPARTMENTS ATELIER STRIP (seamless #F6F6F6 continuation) ========== -->
+  <section class="atelier-strip reveal-on-scroll" id="store-interior" aria-labelledby="atelier-title">
+    <div class="atelier-strip__inner">
+      <div class="atelier-strip__header">
+        <h2 id="atelier-title" class="atelier-strip__kicker">Inside the Flagship · Four Departments</h2>
+        <p class="atelier-strip__note">Every piece displayed in our atelier, edited for longevity, proportion, and daily utility.</p>
+      </div>
+
+      <div class="atelier-grid">
+        <a class="atelier-card" href="catalog.html?category=clothing">
+          <div class="atelier-card__top">
+            <span class="atelier-card__index">01</span>
+            <span class="atelier-card__arrow" aria-hidden="true">→</span>
+          </div>
+          <div>
+            <h3>Clothing</h3>
+            <p>Crisp shirting, heavyweight knits, relaxed outerwear, and architectural tailoring.</p>
+          </div>
+          <span class="atelier-card__brands">UNIQLO · COS · Polo Ralph Lauren</span>
+        </a>
+
+        <a class="atelier-card" href="catalog.html?category=shoes">
+          <div class="atelier-card__top">
+            <span class="atelier-card__index">02</span>
+            <span class="atelier-card__arrow" aria-hidden="true">→</span>
+          </div>
+          <div>
+            <h3>Footwear</h3>
+            <p>Heritage runners, Goodyear-welted boots, and understated leather dress silhouettes.</p>
+          </div>
+          <span class="atelier-card__brands">New Balance · Nike · Dr. Martens</span>
+        </a>
+
+        <a class="atelier-card" href="catalog.html?category=bags">
+          <div class="atelier-card__top">
+            <span class="atelier-card__index">03</span>
+            <span class="atelier-card__arrow" aria-hidden="true">→</span>
+          </div>
+          <div>
+            <h3>Everyday Carry</h3>
+            <p>Structured commuter packs, modular slings, and leather weekender duffels.</p>
+          </div>
+          <span class="atelier-card__brands">Bellroy · Peak Design · Herschel</span>
+        </a>
+
+        <a class="atelier-card" href="catalog.html?category=accessories">
+          <div class="atelier-card__top">
+            <span class="atelier-card__index">04</span>
+            <span class="atelier-card__arrow" aria-hidden="true">→</span>
+          </div>
+          <div>
+            <h3>Accessories</h3>
+            <p>Mechanical field watches, vegetable-tanned leather goods, and classic eyewear.</p>
+          </div>
+          <span class="atelier-card__brands">Seiko · Ray-Ban · Casio · Timex</span>
+        </a>
+      </div>
+    </div>
   </section>
 
   <!-- ========== SHOP BY OCCASION (Bellroy-style, edge-to-edge 3 × 2) ========== -->
-  <section class="occasions" aria-labelledby="occasion-title">
+  <section class="occasions reveal-on-scroll" aria-labelledby="occasion-title">
     <div class="section-head section-head--center">
       <h2 id="occasion-title">Shop by Occasion</h2>
       <p class="section-head__sub">Pieces chosen for where your day takes you.</p>
@@ -118,7 +248,7 @@
   </section>
 
   <!-- ========== TRENDING NOW (rendered with real-time Bellroy swatches by js/home.js) ========== -->
-  <section class="trending" id="trending" aria-labelledby="trending-title">
+  <section class="trending reveal-on-scroll" id="trending" aria-labelledby="trending-title">
     <div class="section-head">
       <h2 id="trending-title">Trending Now</h2>
       <a class="link-arrow" href="catalog.html">View All →</a>
@@ -138,7 +268,7 @@
 <footer class="footer">
   <div class="footer__grid">
     <div>
-      <a href="index.html" class="logo">Beta</a>
+      <a href="index.html" class="logo">VERNON</a>
       <p class="footer__tag">Clothing, shoes, bags and accessories — designed to be kept.</p>
     </div>
     <nav aria-label="Shop"><h4>Shop</h4>
@@ -148,7 +278,7 @@
     <nav aria-label="Company"><h4>Company</h4>
       <ul><li><a href="#">About</a></li><li><a href="#">Journal</a></li><li><a href="#">Careers</a></li><li><a href="#">Instagram</a></li></ul></nav>
   </div>
-  <p class="footer__legal">© 2026 Beta. All rights reserved.</p>
+  <p class="footer__legal">© 2026 VERNON. All rights reserved.</p>
 </footer>
 
 <!-- ========== CART DRAWER ========== -->

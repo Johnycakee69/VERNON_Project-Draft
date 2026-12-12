@@ -1,0 +1,658 @@
+/* ==========================================================
+   VERNON — Reusable 3D Scroll-Scrubbed Storefront Hero
+   Folder: css/storefront-hero.css
+   Pairs with js/storefront-hero.js ([data-storefront-hero])
+   Palette matched to Blender renders:
+     - Sunlit gallery wall: #F6F6F6
+     - Architectural concrete: #D8D8D6
+     - Slatted natural oak: #9E7B56
+     - Matte steel ink: #141414
+   ========================================================== */
+
+:root {
+  --gallery: #f6f6f6;
+  --oak: #9e7b56;
+  --oak-soft: rgba(158, 123, 86, 0.24);
+}
+
+/* ---------- Homepage immersive header orchestration ---------- */
+.home-page {
+  --strip-h: 0px;
+  --header-h: var(--nav-h);
+  background: var(--gallery);
+}
+
+.home-page .utility {
+  display: none;
+}
+
+.home-page .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: rgba(246, 246, 246, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(20, 20, 20, 0.06);
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* During active 3D doorway walk-through, let the architecture breathe edge-to-edge */
+.home-page[data-hero-state="scrubbing"] .site-header {
+  transform: translateY(-104%);
+}
+
+/* Keep header accessible whenever hovered, focused, or search/mobile menu is active */
+.home-page .site-header:hover,
+.home-page .site-header:focus-within,
+.home-page:has(.search-overlay.is-open) .site-header,
+.home-page:has(.mobile-menu:not([hidden])) .site-header {
+  transform: translateY(0);
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom-color: var(--line);
+}
+
+/* Once arrived on the sunlit interior wall & below, settle into a crisp solid bar */
+.home-page[data-hero-state="interior"] .site-header {
+  transform: translateY(0);
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom-color: var(--line);
+}
+
+/* Invisible hover sensor at top 14px so desktop users can summon nav mid-scrub */
+.home-page .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 16px;
+  pointer-events: auto;
+}
+
+/* ==========================================================
+   STICKY 3D STOREFRONT HERO CONTAINER
+   ========================================================== */
+.storefront-hero {
+  position: relative;
+  height: 320vh;
+  background: var(--gallery);
+  isolation: isolate;
+}
+
+.storefront-hero__stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--gallery);
+}
+
+.storefront-hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  will-change: opacity;
+  /* Paint Frame 1 immediately before JS initializes for zero flash */
+  background: var(--gallery) url("../assets/hero-frames/frame_001.webp") center / cover no-repeat;
+}
+
+.storefront-hero__noscript-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Subtle bottom concrete mist solely behind the scroll cue for effortless AA contrast */
+.storefront-hero__cue-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4.5rem var(--pad) clamp(1.5rem, 4.2vh, 2.75rem);
+  background: linear-gradient(
+    to top,
+    rgba(246, 246, 246, 0.72) 0%,
+    rgba(246, 246, 246, 0.28) 48%,
+    rgba(246, 246, 246, 0) 100%
+  );
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+/* Bellroy-inspired minimal scroll cue */
+.storefront-hero__cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink);
+  text-align: center;
+}
+
+.storefront-hero__cue-label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.storefront-hero__cue-stem {
+  position: relative;
+  width: 1px;
+  height: 34px;
+  background: rgba(20, 20, 20, 0.18);
+  overflow: hidden;
+}
+
+.storefront-hero__cue-stem::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  animation: vernonScrollDrop 2.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.storefront-hero__cue-chevron {
+  width: 14px;
+  height: 8px;
+  stroke: var(--ink);
+  stroke-width: 1.35;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-top: -0.35rem;
+  opacity: 0.85;
+  animation: vernonChevronFloat 2.1s ease-in-out infinite;
+}
+
+@keyframes vernonScrollDrop {
+  0%   { transform: translateY(0%); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(200%); opacity: 0; }
+}
+
+@keyframes vernonChevronFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  50%      { transform: translateY(3px); opacity: 1; }
+}
+
+/* Discreet bottom-right skip control (fades out with scroll cue in first 15%) */
+.storefront-hero__skip {
+  position: absolute;
+  right: var(--pad);
+  bottom: clamp(1.5rem, 4.2vh, 2.75rem);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(20, 20, 20, 0.1);
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  pointer-events: auto;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.storefront-hero__skip:hover {
+  background: #ffffff;
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.storefront-hero__skip svg {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+/* Whisper-thin bottom progress hairline */
+.storefront-hero__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  z-index: 5;
+  background: rgba(20, 20, 20, 0.06);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.storefront-hero__progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--oak), var(--ink));
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* ==========================================================
+   SUNLIT GALLERY WALL EDITORIAL REVEAL (progress 0.78 -> 1.0)
+   Materializes directly onto the clean #F6F6F6 interior wall
+   ========================================================== */
+.storefront-hero__reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-h) + 2rem) var(--pad) 2.5rem;
+  text-align: center;
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.storefront-hero__reveal.is-interactive {
+  pointer-events: auto;
+}
+
+.storefront-hero__reveal-inner {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.storefront-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--oak);
+  margin-bottom: 1.25rem;
+}
+
+.storefront-hero__eyebrow::before,
+.storefront-hero__eyebrow::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--oak-soft);
+}
+
+.storefront-hero__title {
+  font-size: clamp(2.4rem, 5.4vw, 4.75rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+}
+
+.storefront-hero__sub {
+  font-size: clamp(0.95rem, 1.35vw, 1.08rem);
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 46ch;
+  margin-bottom: 2.25rem;
+}
+
+.storefront-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-bottom: 2.75rem;
+}
+
+.btn--outline-dark {
+  background: transparent;
+  color: var(--ink);
+  border-color: rgba(20, 20, 20, 0.32);
+}
+
+.btn--outline-dark:hover {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+/* Direct department links mirroring the 4 window displays inside the 3D store */
+.storefront-hero__depts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(20, 20, 20, 0.09);
+}
+
+.storefront-hero__depts a {
+  position: relative;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.25rem 0;
+  transition: color 0.22s ease;
+}
+
+.storefront-hero__depts a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--oak);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.storefront-hero__depts a:hover,
+.storefront-hero__depts a:focus-visible {
+  color: var(--ink);
+}
+
+.storefront-hero__depts a:hover::after,
+.storefront-hero__depts a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ==========================================================
+   REDUCED MOTION FALLBACK (prefers-reduced-motion: reduce)
+   ========================================================== */
+.storefront-fallback-welcome {
+  display: none;
+  background: var(--gallery);
+  padding: clamp(3.5rem, 8vw, 6rem) var(--pad) clamp(2rem, 5vw, 3.5rem);
+  text-align: center;
+}
+
+.storefront-fallback-welcome .storefront-hero__reveal-inner {
+  margin: 0 auto;
+}
+
+.storefront-hero.is-reduced-motion {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.storefront-hero.is-reduced-motion .storefront-hero__cue-wrap,
+.storefront-hero.is-reduced-motion .storefront-hero__skip,
+.storefront-hero.is-reduced-motion .storefront-hero__progress,
+.storefront-hero.is-reduced-motion .storefront-hero__reveal {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storefront-hero {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .storefront-hero__cue-wrap,
+  .storefront-hero__skip,
+  .storefront-hero__progress,
+  .storefront-hero__reveal {
+    display: none !important;
+  }
+
+  .storefront-fallback-welcome {
+    display: block;
+  }
+
+  .home-page[data-hero-state="scrubbing"] .site-header {
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================
+   SEAMLESS #F6F6F6 CONTINUATION: CURATED DEPARTMENTS ATELIER STRIP
+   Bridges the 3D flagship interior wall into the editorial catalog
+   ========================================================== */
+.atelier-strip {
+  background: var(--gallery);
+  padding: clamp(1rem, 3vw, 2.5rem) var(--pad) clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.atelier-strip__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(20, 20, 20, 0.1);
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.atelier-strip__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.atelier-strip__kicker {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--oak);
+}
+
+.atelier-strip__note {
+  font-size: 0.88rem;
+  color: var(--muted);
+  max-width: 44ch;
+  text-align: right;
+}
+
+.atelier-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+.atelier-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 210px;
+  padding: 1.65rem 1.5rem 1.45rem;
+  background: #ffffff;
+  border: 1px solid rgba(20, 20, 20, 0.07);
+  transition:
+    transform 0.42s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s ease,
+    box-shadow 0.42s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.atelier-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--oak);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.atelier-card:hover,
+.atelier-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(20, 20, 20, 0.16);
+  box-shadow: 0 18px 36px rgba(20, 20, 20, 0.06);
+}
+
+.atelier-card:hover::before,
+.atelier-card:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.atelier-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+
+.atelier-card__index {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--oak);
+}
+
+.atelier-card__arrow {
+  font-size: 0.9rem;
+  color: var(--muted);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.atelier-card:hover .atelier-card__arrow {
+  transform: translateX(4px);
+  color: var(--ink);
+}
+
+.atelier-card h3 {
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.45rem;
+  color: var(--ink);
+}
+
+.atelier-card p {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+
+.atelier-card__brands {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a8680;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Harmonize homepage sections below the sunlit #F6F6F6 gallery */
+.home-page .occasions {
+  background: var(--gallery);
+  padding-top: clamp(2rem, 5vw, 4rem);
+}
+
+.home-page .trending {
+  background: #ffffff;
+}
+
+.home-page .footer {
+  background: #ffffff;
+}
+
+/* Subtle editorial scroll-in polish for below-the-fold sections */
+.home-page .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.75s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.home-page .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================== */
+@media (max-width: 1024px) {
+  .atelier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .storefront-hero {
+    height: 280vh;
+  }
+
+  .storefront-hero__skip {
+    display: none;
+  }
+
+  .storefront-hero__reveal {
+    padding: calc(var(--nav-h) + 1.5rem) var(--pad) 2rem;
+  }
+
+  .storefront-hero__actions {
+    width: 100%;
+    flex-direction: column;
+    max-width: 300px;
+    margin-bottom: 2rem;
+  }
+
+  .storefront-hero__actions .btn {
+    width: 100%;
+  }
+
+  .atelier-strip__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .atelier-strip__note {
+    text-align: left;
+  }
+
+  .atelier-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .atelier-card {
+    min-height: 168px;
+  }
+}

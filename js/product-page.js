@@ -94,7 +94,7 @@
   brandEl.href = `catalog.html?brand=${encodeURIComponent(product.brand)}`;
   titleEl.textContent = product.name;
   priceEl.textContent = money(product.price);
-  document.title = `${product.brand} ${product.name} — Beta`;
+  document.title = `${product.brand} ${product.name} — VERNON`;
 
   /* ---------- 2. Interactive Gallery & Color Switching (Bellroy Style) ---------- */
   function swapMainPhoto(src, alt, tone = 'none') {

@@ -321,7 +321,7 @@
     }).join('');
 
     titleEl.textContent = heading;
-    document.title = `${heading} — Beta`;
+    document.title = `${heading} — VERNON`;
     countEl.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
   }
 
