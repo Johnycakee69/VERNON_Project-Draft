@@ -1,55 +1,58 @@
-/* ==========================================================
-   Beta — Product Factory & Verified Media Helpers
-   Folder: data/product-factory.js
-   Used by data/core-brands.js and data/specialty-brands.js
-   to produce normalized, rich product objects without bloat.
-   ========================================================== */
+/* ==========================================================================
+   VERNON — Product Factory & Media Helpers
+   File: js/data/product-factory.js
+   Loads on: index.html, catalog.html, product.html, brands.html
+   Reads:    (standalone)
+   Provides: window.ProductFactory ({ buildProduct, img, COLOR_MAP })
+   ========================================================================== */
 (() => {
   'use strict';
 
-  const img = (id, w = 800, crop = 'center') =>
-    `https://images.unsplash.com/${id}?auto=format&fit=crop&crop=${crop}&w=${w}&q=75`;
+  const img = (id, width = 800, crop = 'center') =>
+    `https://images.unsplash.com/${id}?auto=format&fit=crop&crop=${crop}&w=${width}&q=75`;
 
-  /* ---------- Color swatch palette (name -> hex, filter bucket, real-photo tone grade & color group) ---------- */
+  /* --- 1. Colorway Palette & Tonal Grading --- */
+  // Maps display color names to swatch hex, sidebar filter bucket, and CSS photo tint.
   const COLOR_MAP = {
-    Black:       { hex: '#191919', bucket: 'Black', group: 'dark',  tone: 'brightness(0.84) contrast(1.14) saturate(0.75)' },
-    Obsidian:    { hex: '#232426', bucket: 'Black', group: 'dark',  tone: 'brightness(0.86) contrast(1.12) saturate(0.78)' },
-    Charcoal:    { hex: '#3e4247', bucket: 'Grey',  group: 'dark',  tone: 'brightness(0.92) contrast(1.06) saturate(0.65)' },
-    Slate:       { hex: '#5f6770', bucket: 'Grey',  group: 'cool',  tone: 'brightness(0.95) contrast(1.04) saturate(0.72)' },
-    Ash:         { hex: '#9ea3a8', bucket: 'Grey',  group: 'light', tone: 'brightness(1.04) contrast(0.98) saturate(0.65)' },
-    Grey:        { hex: '#8e9299', bucket: 'Grey',  group: 'light', tone: 'brightness(1.00) contrast(1.02) saturate(0.62)' },
-    Silver:      { hex: '#c7ccd1', bucket: 'Grey',  group: 'light', tone: 'brightness(1.06) contrast(1.04) saturate(0.55)' },
-    White:       { hex: '#f8f8f6', bucket: 'White', group: 'light', tone: 'brightness(1.08) contrast(0.98) saturate(0.85)' },
-    Chalk:       { hex: '#f1eee8', bucket: 'White', group: 'light', tone: 'brightness(1.06) contrast(0.97) sepia(0.08)' },
-    Ivory:       { hex: '#f4efe6', bucket: 'White', group: 'light', tone: 'brightness(1.05) contrast(0.97) sepia(0.12)' },
-    Navy:        { hex: '#1f304d', bucket: 'Navy',  group: 'cool',  tone: 'brightness(0.90) contrast(1.08) hue-rotate(-8deg) saturate(1.05)' },
-    Midnight:    { hex: '#182438', bucket: 'Navy',  group: 'dark',  tone: 'brightness(0.85) contrast(1.12) hue-rotate(-10deg) saturate(1.02)' },
-    Indigo:      { hex: '#2c4168', bucket: 'Navy',  group: 'cool',  tone: 'brightness(0.93) contrast(1.06) hue-rotate(-6deg) saturate(1.12)' },
-    Blue:        { hex: '#5c85b8', bucket: 'Blue',  group: 'cool',  tone: 'brightness(1.00) contrast(1.02) hue-rotate(-4deg) saturate(1.10)' },
-    'Sky Blue':  { hex: '#8cb3d9', bucket: 'Blue',  group: 'light', tone: 'brightness(1.05) contrast(0.99) hue-rotate(-6deg) saturate(1.08)' },
-    Chambray:    { hex: '#6c8cad', bucket: 'Blue',  group: 'cool',  tone: 'brightness(1.01) contrast(1.00) saturate(0.95)' },
-    Teal:        { hex: '#1e6972', bucket: 'Blue',  group: 'cool',  tone: 'brightness(0.95) contrast(1.06) hue-rotate(14deg) saturate(1.15)' },
-    Everglade:   { hex: '#284a40', bucket: 'Multi', group: 'earth', tone: 'brightness(0.92) contrast(1.08) hue-rotate(24deg) saturate(1.06)' },
-    Olive:       { hex: '#596348', bucket: 'Multi', group: 'earth', tone: 'brightness(0.95) contrast(1.04) sepia(0.22) hue-rotate(28deg) saturate(1.05)' },
-    Sage:        { hex: '#889982', bucket: 'Multi', group: 'earth', tone: 'brightness(1.02) contrast(0.98) sepia(0.14) hue-rotate(34deg) saturate(0.92)' },
-    Beige:       { hex: '#d7c8b2', bucket: 'Beige', group: 'earth', tone: 'brightness(1.04) contrast(0.97) sepia(0.22) saturate(0.95)' },
-    Sand:        { hex: '#d9ccb8', bucket: 'Beige', group: 'earth', tone: 'brightness(1.05) contrast(0.96) sepia(0.24) saturate(0.92)' },
-    Stone:       { hex: '#c8c0b4', bucket: 'Beige', group: 'light', tone: 'brightness(1.03) contrast(0.98) sepia(0.16) saturate(0.84)' },
-    Khaki:       { hex: '#b6a485', bucket: 'Beige', group: 'earth', tone: 'brightness(1.00) contrast(1.00) sepia(0.28) saturate(1.00)' },
-    Camel:       { hex: '#b88b58', bucket: 'Brown', group: 'earth', tone: 'brightness(0.98) contrast(1.03) sepia(0.36) saturate(1.12)' },
-    Tan:         { hex: '#a8754b', bucket: 'Brown', group: 'earth', tone: 'brightness(0.96) contrast(1.04) sepia(0.38) saturate(1.14)' },
-    Cognac:      { hex: '#8c4f2b', bucket: 'Brown', group: 'earth', tone: 'brightness(0.92) contrast(1.08) sepia(0.42) saturate(1.18)' },
-    Caramel:     { hex: '#9c6239', bucket: 'Brown', group: 'earth', tone: 'brightness(0.95) contrast(1.05) sepia(0.38) saturate(1.16)' },
-    Brown:       { hex: '#6b472e', bucket: 'Brown', group: 'earth', tone: 'brightness(0.90) contrast(1.08) sepia(0.36) saturate(1.06)' },
-    Espresso:    { hex: '#3d2a1e', bucket: 'Brown', group: 'dark',  tone: 'brightness(0.84) contrast(1.12) sepia(0.30) saturate(0.96)' },
-    Terracotta:  { hex: '#b85d3d', bucket: 'Multi', group: 'earth', tone: 'brightness(0.96) contrast(1.06) sepia(0.35) hue-rotate(-14deg) saturate(1.24)' },
-    Burgundy:    { hex: '#6d2534', bucket: 'Multi', group: 'dark',  tone: 'brightness(0.88) contrast(1.10) sepia(0.24) hue-rotate(-26deg) saturate(1.22)' },
-    Gold:        { hex: '#d4af5a', bucket: 'Beige', group: 'earth', tone: 'brightness(1.02) contrast(1.04) sepia(0.34) saturate(1.18)' },
-    Multi:       { hex: 'linear-gradient(135deg,#2f6f5e 0%,#e2a856 50%,#314b7a 100%)', bucket: 'Multi', group: 'cool', tone: 'contrast(1.04) saturate(1.08)' },
+    Black:       { hex: '#191919', bucket: 'Black', tone: 'brightness(0.84) contrast(1.14) saturate(0.75)' },
+    Obsidian:    { hex: '#232426', bucket: 'Black', tone: 'brightness(0.86) contrast(1.12) saturate(0.78)' },
+    Charcoal:    { hex: '#3e4247', bucket: 'Grey',  tone: 'brightness(0.92) contrast(1.06) saturate(0.65)' },
+    Slate:       { hex: '#5f6770', bucket: 'Grey',  tone: 'brightness(0.95) contrast(1.04) saturate(0.72)' },
+    Ash:         { hex: '#9ea3a8', bucket: 'Grey',  tone: 'brightness(1.04) contrast(0.98) saturate(0.65)' },
+    Grey:        { hex: '#8e9299', bucket: 'Grey',  tone: 'brightness(1.00) contrast(1.02) saturate(0.62)' },
+    Silver:      { hex: '#c7ccd1', bucket: 'Grey',  tone: 'brightness(1.06) contrast(1.04) saturate(0.55)' },
+    White:       { hex: '#f8f8f6', bucket: 'White', tone: 'brightness(1.08) contrast(0.98) saturate(0.85)' },
+    Chalk:       { hex: '#f1eee8', bucket: 'White', tone: 'brightness(1.06) contrast(0.97) sepia(0.08)' },
+    Ivory:       { hex: '#f4efe6', bucket: 'White', tone: 'brightness(1.05) contrast(0.97) sepia(0.12)' },
+    Navy:        { hex: '#1f304d', bucket: 'Navy',  tone: 'brightness(0.90) contrast(1.08) hue-rotate(-8deg) saturate(1.05)' },
+    Midnight:    { hex: '#182438', bucket: 'Navy',  tone: 'brightness(0.85) contrast(1.12) hue-rotate(-10deg) saturate(1.02)' },
+    Indigo:      { hex: '#2c4168', bucket: 'Navy',  tone: 'brightness(0.93) contrast(1.06) hue-rotate(-6deg) saturate(1.12)' },
+    Blue:        { hex: '#5c85b8', bucket: 'Blue',  tone: 'brightness(1.00) contrast(1.02) hue-rotate(-4deg) saturate(1.10)' },
+    'Sky Blue':  { hex: '#8cb3d9', bucket: 'Blue',  tone: 'brightness(1.05) contrast(0.99) hue-rotate(-6deg) saturate(1.08)' },
+    Chambray:    { hex: '#6c8cad', bucket: 'Blue',  tone: 'brightness(1.01) contrast(1.00) saturate(0.95)' },
+    Teal:        { hex: '#1e6972', bucket: 'Blue',  tone: 'brightness(0.95) contrast(1.06) hue-rotate(14deg) saturate(1.15)' },
+    Everglade:   { hex: '#284a40', bucket: 'Multi', tone: 'brightness(0.92) contrast(1.08) hue-rotate(24deg) saturate(1.06)' },
+    Olive:       { hex: '#596348', bucket: 'Multi', tone: 'brightness(0.95) contrast(1.04) sepia(0.22) hue-rotate(28deg) saturate(1.05)' },
+    Sage:        { hex: '#889982', bucket: 'Multi', tone: 'brightness(1.02) contrast(0.98) sepia(0.14) hue-rotate(34deg) saturate(0.92)' },
+    Beige:       { hex: '#d7c8b2', bucket: 'Beige', tone: 'brightness(1.04) contrast(0.97) sepia(0.22) saturate(0.95)' },
+    Sand:        { hex: '#d9ccb8', bucket: 'Beige', tone: 'brightness(1.05) contrast(0.96) sepia(0.24) saturate(0.92)' },
+    Stone:       { hex: '#c8c0b4', bucket: 'Beige', tone: 'brightness(1.03) contrast(0.98) sepia(0.16) saturate(0.84)' },
+    Khaki:       { hex: '#b6a485', bucket: 'Beige', tone: 'brightness(1.00) contrast(1.00) sepia(0.28) saturate(1.00)' },
+    Camel:       { hex: '#b88b58', bucket: 'Brown', tone: 'brightness(0.98) contrast(1.03) sepia(0.36) saturate(1.12)' },
+    Tan:         { hex: '#a8754b', bucket: 'Brown', tone: 'brightness(0.96) contrast(1.04) sepia(0.38) saturate(1.14)' },
+    Cognac:      { hex: '#8c4f2b', bucket: 'Brown', tone: 'brightness(0.92) contrast(1.08) sepia(0.42) saturate(1.18)' },
+    Caramel:     { hex: '#9c6239', bucket: 'Brown', tone: 'brightness(0.95) contrast(1.05) sepia(0.38) saturate(1.16)' },
+    Brown:       { hex: '#6b472e', bucket: 'Brown', tone: 'brightness(0.90) contrast(1.08) sepia(0.36) saturate(1.06)' },
+    Espresso:    { hex: '#3d2a1e', bucket: 'Brown', tone: 'brightness(0.84) contrast(1.12) sepia(0.30) saturate(0.96)' },
+    Terracotta:  { hex: '#b85d3d', bucket: 'Multi', tone: 'brightness(0.96) contrast(1.06) sepia(0.35) hue-rotate(-14deg) saturate(1.24)' },
+    Burgundy:    { hex: '#6d2534', bucket: 'Multi', tone: 'brightness(0.88) contrast(1.10) sepia(0.24) hue-rotate(-26deg) saturate(1.22)' },
+    Gold:        { hex: '#d4af5a', bucket: 'Beige', tone: 'brightness(1.02) contrast(1.04) sepia(0.34) saturate(1.18)' },
+    Multi:       { hex: 'linear-gradient(135deg,#2f6f5e 0%,#e2a856 50%,#314b7a 100%)', bucket: 'Multi', tone: 'contrast(1.04) saturate(1.08)' },
   };
 
-  /* ---------- Verified Unsplash gallery pools per subcategory ---------- */
-  const POOLS = {
+  /* --- 2. Verified Unsplash Photo Pools by Subcategory --- */
+
+  const PHOTO_POOLS = {
     shirts: [
       'photo-1589310243389-96a5483213a8', 'photo-1598032895397-b9472444bf93',
       'photo-1621072156002-e2fccdc0b176', 'photo-1596755094514-f87e34085b2c',
@@ -199,15 +202,16 @@
     ],
   };
 
-  /* ---------- Size presets per sizeType ---------- */
+  /* --- 3. Size & Specification Generators --- */
+
   function makeSizes(sizeType, seed = 0) {
     if (sizeType === 'clothing') {
       return [
-        { int: 'XS', eu: '44', us: '34', inStock: seed % 5 !== 0 },
-        { int: 'S',  eu: '46', us: '36', inStock: true },
-        { int: 'M',  eu: '48', us: '38', inStock: true },
-        { int: 'L',  eu: '50', us: '40', inStock: true },
-        { int: 'XL', eu: '52', us: '42', inStock: seed % 4 !== 1 },
+        { int: 'XS',  eu: '44', us: '34', inStock: seed % 5 !== 0 },
+        { int: 'S',   eu: '46', us: '36', inStock: true },
+        { int: 'M',   eu: '48', us: '38', inStock: true },
+        { int: 'L',   eu: '50', us: '40', inStock: true },
+        { int: 'XL',  eu: '52', us: '42', inStock: seed % 4 !== 1 },
         { int: 'XXL', eu: '54', us: '44', inStock: seed % 3 !== 0 },
       ];
     }
@@ -239,7 +243,6 @@
     return [{ label: 'One Size', inStock: true }];
   }
 
-  /* ---------- Category-tuned 6 feature highlights (icon + label) ---------- */
   const HIGHLIGHTS = {
     clothing: [
       { icon: 'fabric',   text: 'Breathable natural-feel weave' },
@@ -284,8 +287,10 @@
   };
 
   function defaultDetails(category, subcategory, material, attrs) {
-    const attrPairs = Object.entries(attrs || {})
-      .map(([k, v]) => `${k.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase())}: ${Array.isArray(v) ? v.join(', ') : v}`);
+    const attrPairs = Object.entries(attrs || {}).map(([key, val]) => {
+      const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase());
+      return `${label}: ${Array.isArray(val) ? val.join(', ') : val}`;
+    });
 
     if (category === 'bags') {
       return {
@@ -307,6 +312,7 @@
         ],
       };
     }
+
     if (subcategory === 'watches') {
       return {
         features: [
@@ -327,6 +333,7 @@
         ],
       };
     }
+
     if (category === 'shoes') {
       return {
         features: [
@@ -347,6 +354,7 @@
         ],
       };
     }
+
     if (category === 'accessories') {
       return {
         features: [
@@ -362,12 +370,12 @@
         ],
         dimensionsAndFit: [
           'Universal tailored sizing designed for everyday versatility',
-          'Presented in recyclable signature Beta packaging',
+          'Presented in recyclable signature VERNON packaging',
           'Free shipping over $75 · 30-day returns & 2-year warranty',
         ],
       };
     }
-    // Clothing default
+
     return {
       features: [
         'Clean-lined modern cut designed for easy standalone or layered styling',
@@ -388,42 +396,30 @@
     };
   }
 
-  /* ---------- Main product builder ----------
-     Compact input -> complete schema object with 2–4 variants, 3–4 gallery photos each. */
-  let counter = 0;
-  function buildProduct(spec) {
-    counter += 1;
-    const pool = POOLS[spec.subcategory] || POOLS.shirts;
-    const sizeType = spec.sizeType || (
-      spec.category === 'clothing' ? 'clothing' :
-      spec.category === 'shoes' ? 'shoes' :
-      spec.category === 'bags' ? 'bags' :
-      spec.subcategory === 'watches' ? 'watches' : 'one-size'
-    );
+  /* --- 4. Main Product Factory --- */
 
-    // Build 2–4 rich color variants using 100% real-life Unsplash photography
-    // with distinct primary photos, varied focal crops, and calibrated colorway tonal grading
-    const CROPS = ['center', 'faces,top', 'entropy', 'edges'];
+  const CROPS = ['center', 'faces,top', 'entropy', 'edges'];
+  let productCounter = 0;
+
+  function buildVariants(spec, pool, seed) {
     const rawColors = spec.variants || ['Black', 'Navy', 'Chalk'];
     const usedPrimaries = new Set();
 
-    const variants = rawColors.map((entry, vIdx) => {
+    return rawColors.map((entry, vIdx) => {
       const isObj = typeof entry === 'object';
       const colorName = isObj ? entry.colorName : entry;
-      const info = COLOR_MAP[colorName] || { hex: '#555555', bucket: 'Grey', group: 'cool', tone: 'none' };
-      const hex = (isObj && entry.hex) || info.hex;
-      const materialLabel = (isObj && entry.materialLabel) || spec.material || 'Premium Everyday Textile';
+      const info = COLOR_MAP[colorName] || { hex: '#555555', bucket: 'Grey', tone: 'none' };
 
-      // Pick a distinct primary real photo for each color variant (never duplicating another swatch on the same card)
+      // Ensure each color swatch on a card gets a distinct primary photo from the pool
       let primaryId = (isObj && entry.photo)
         ? entry.photo
         : (vIdx === 0 && spec.photo)
           ? spec.photo
-          : pool[(counter + vIdx * 3) % pool.length];
+          : pool[(seed + vIdx * 3) % pool.length];
 
       if (usedPrimaries.has(primaryId) && pool.length > usedPrimaries.size) {
         for (let offset = 1; offset <= pool.length; offset++) {
-          const altId = pool[(counter + vIdx + offset) % pool.length];
+          const altId = pool[(seed + vIdx + offset) % pool.length];
           if (!usedPrimaries.has(altId)) {
             primaryId = altId;
             break;
@@ -432,7 +428,7 @@
       }
       usedPrimaries.add(primaryId);
 
-      // Assemble 4 distinct real-life gallery photos for this colorway
+      // Assemble 4 gallery angles starting from the primary photo
       const startIdx = Math.max(0, pool.indexOf(primaryId));
       const galleryIds = [primaryId];
       for (let step = 1; galleryIds.length < 4 && step <= pool.length; step++) {
@@ -442,16 +438,29 @@
 
       return {
         colorName,
-        hex,
+        hex: (isObj && entry.hex) || info.hex,
         filterColor: info.bucket,
         toneFilter: info.tone || 'none',
-        materialLabel,
-        images: galleryIds.map((id, gIdx) => img(id, 800, CROPS[(counter + vIdx + gIdx) % CROPS.length])),
+        materialLabel: (isObj && entry.materialLabel) || spec.material || 'Premium Everyday Textile',
+        images: galleryIds.map((id, gIdx) => img(id, 800, CROPS[(seed + vIdx + gIdx) % CROPS.length])),
       };
     });
+  }
 
+  // Expands a compact product spec into a normalized product object with variants, sizes & specs
+  function buildProduct(spec) {
+    productCounter += 1;
+    const pool = PHOTO_POOLS[spec.subcategory] || PHOTO_POOLS.shirts;
+    const sizeType = spec.sizeType || (
+      spec.category === 'clothing' ? 'clothing' :
+      spec.category === 'shoes' ? 'shoes' :
+      spec.category === 'bags' ? 'bags' :
+      spec.subcategory === 'watches' ? 'watches' : 'one-size'
+    );
+
+    const variants = buildVariants(spec, pool, productCounter);
     const attrs = spec.attributes || {};
-    const hlGroup = spec.subcategory === 'watches'
+    const highlights = spec.subcategory === 'watches'
       ? HIGHLIGHTS.watches
       : (HIGHLIGHTS[spec.category] || HIGHLIGHTS.clothing);
 
@@ -466,7 +475,7 @@
       style: spec.style || 'Casual',
       price: spec.price,
       attributes: attrs,
-      // Mirror attributes & colors at top level so FILTER_SCHEMAS works seamlessly
+      // Mirror attributes at top level so catalog.js can filter directly via FILTER_SCHEMAS keys
       ...attrs,
       color: variants[0].filterColor,
       colors: [...new Set(variants.map(v => v.filterColor))],
@@ -474,9 +483,9 @@
       alt: spec.alt || `${spec.brand} ${spec.name}`,
       variants,
       sizeType,
-      sizes: spec.sizes || makeSizes(sizeType, counter),
+      sizes: spec.sizes || makeSizes(sizeType, productCounter),
       tagline: spec.tagline || `Considered ${spec.subcategory.replace(/-/g, ' ')} by ${spec.brand}, built for effortless daily rotation.`,
-      featureHighlights: spec.featureHighlights || hlGroup,
+      featureHighlights: spec.featureHighlights || highlights,
       details: spec.details || defaultDetails(spec.category, spec.subcategory, variants[0].materialLabel, attrs),
     };
   }

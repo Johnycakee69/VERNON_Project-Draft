@@ -1,0 +1,237 @@
+/* ==========================================================================
+   VERNON — 3D Scroll-Scrubbed Storefront Hero
+   File: css/pages/storefront-hero.css
+   Loads on: index.html only
+   Pairs with: js/pages/storefront-hero.js ([data-storefront-hero])
+   ========================================================================== */
+
+/* === 1. Sticky 3D Canvas Stage === */
+.storefront-hero {
+  position: relative;
+  height: 320vh;
+  background: var(--surface);
+  isolation: isolate;
+}
+
+.storefront-hero__stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.storefront-hero__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  will-change: opacity;
+  /* Paint Frame 1 via CSS before JS boots to avoid any flash of empty background */
+  background: var(--surface) url("../../assets/hero-frames/frame_001.webp") center / cover no-repeat;
+}
+
+.storefront-hero__noscript-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* === 2. Scroll Cue, Theme Toggle & Skip Controls === */
+.storefront-hero__cue-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 3.5rem var(--pad) clamp(1.4rem, 3.8vh, 2.5rem);
+  background: linear-gradient(to top, rgba(245, 243, 239, 0.56) 0%, rgba(245, 243, 239, 0.16) 52%, rgba(245, 243, 239, 0) 100%);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.storefront-hero__cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.55rem 0.65rem;
+  background: rgba(245, 243, 239, 0.68);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  box-shadow: 0 12px 32px rgba(17, 17, 17, 0.06);
+  color: var(--primary);
+  text-align: center;
+}
+
+.storefront-hero__cue-label { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; color: var(--primary); }
+.storefront-hero__cue-stem { position: relative; width: 1px; height: 26px; background: rgba(17, 17, 17, 0.16); overflow: hidden; }
+.storefront-hero__cue-stem::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--secondary);
+  animation: vernonScrollDrop 2.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.storefront-hero__cue-chevron {
+  width: 13px;
+  height: 7px;
+  stroke: var(--secondary);
+  stroke-width: 1.4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-top: -0.3rem;
+  opacity: 0.9;
+  animation: vernonChevronFloat 2.1s ease-in-out infinite;
+}
+
+@keyframes vernonScrollDrop {
+  0%   { transform: translateY(0%); opacity: 0; }
+  20%, 80% { opacity: 1; }
+  100% { transform: translateY(200%); opacity: 0; }
+}
+@keyframes vernonChevronFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  50%      { transform: translateY(3px); opacity: 1; }
+}
+
+/* Shared frosted pill styling for bottom-left Theme toggle and bottom-right Enter skip */
+.storefront-hero__theme,
+.storefront-hero__skip {
+  position: absolute;
+  bottom: clamp(1.4rem, 3.8vh, 2.5rem);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  background: rgba(245, 243, 239, 0.72);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
+  pointer-events: auto;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.storefront-hero__theme { left: var(--pad); }
+.storefront-hero__skip { right: var(--pad); }
+.storefront-hero__theme:hover,
+.storefront-hero__skip:hover { background: var(--primary); color: var(--surface-bright); border-color: var(--primary); transform: translateY(-1px); }
+.storefront-hero__theme svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.storefront-hero__skip svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 1.5; fill: none; }
+
+/* === 3. Bottom Scroll Progress Hairline === */
+.storefront-hero__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; z-index: 5; background: rgba(17, 17, 17, 0.07); pointer-events: none; will-change: opacity; }
+.storefront-hero__progress-bar { width: 100%; height: 100%; background: linear-gradient(90deg, var(--secondary), var(--tertiary)); transform-origin: left center; transform: scaleX(0); will-change: transform; }
+
+/* === 4. Interior Editorial Reveal Panel (progress 0.78 -> 1.0) === */
+.storefront-hero__reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-h) + 1.5rem) var(--pad) 2rem;
+  text-align: center;
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.storefront-hero__reveal.is-interactive { pointer-events: auto; }
+
+.storefront-hero__reveal-inner {
+  width: min(760px, 100%);
+  padding: clamp(2.25rem, 5vw, 3.75rem) clamp(1.75rem, 5vw, 4rem);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid rgba(108, 92, 69, 0.18);
+  box-shadow: 0 28px 64px rgba(17, 17, 17, 0.055);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.storefront-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 1.2rem;
+}
+.storefront-hero__eyebrow::before,
+.storefront-hero__eyebrow::after { content: ""; width: 24px; height: 1px; background: var(--oak-soft); }
+
+.storefront-hero__title { font-family: var(--font-display); font-size: clamp(2.75rem, 5.8vw, 5.15rem); font-weight: 400; line-height: 1.02; letter-spacing: -0.015em; color: var(--primary); margin-bottom: 1.25rem; }
+.storefront-hero__sub { font-size: clamp(0.92rem, 1.25vw, 1.02rem); line-height: 1.68; color: var(--muted); max-width: 46ch; margin-bottom: 2.2rem; }
+.storefront-hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; margin-bottom: 2.35rem; }
+
+.storefront-hero__depts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.85rem; padding-top: 1.4rem; width: 100%; border-top: 1px solid rgba(17, 17, 17, 0.09); }
+.storefront-hero__depts a { position: relative; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); padding: 0.25rem 0; transition: color 0.22s ease; }
+.storefront-hero__depts a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--secondary); transform: scaleX(0); transform-origin: right; transition: transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.storefront-hero__depts a:hover,
+.storefront-hero__depts a:focus-visible { color: var(--primary); }
+.storefront-hero__depts a:hover::after,
+.storefront-hero__depts a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+
+/* === 5. Dark Mode Storefront Overrides === */
+[data-theme="dark"] .storefront-hero__canvas { background: var(--surface) url("../../assets/hero-frames-dark/frame_001.webp") center / cover no-repeat; }
+[data-theme="dark"] .storefront-hero__cue-wrap { background: linear-gradient(to top, rgba(24, 20, 15, 0.68) 0%, rgba(24, 20, 15, 0.22) 52%, rgba(24, 20, 15, 0) 100%); }
+[data-theme="dark"] .storefront-hero__cue,
+[data-theme="dark"] .storefront-hero__skip,
+[data-theme="dark"] .storefront-hero__theme { background: rgba(24, 20, 15, 0.66); border-color: rgba(201, 174, 133, 0.28); color: var(--primary); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); }
+[data-theme="dark"] .storefront-hero__skip:hover,
+[data-theme="dark"] .storefront-hero__theme:hover { background: var(--primary); color: var(--surface); border-color: var(--primary); }
+[data-theme="dark"] .storefront-hero__cue-stem { background: rgba(242, 239, 233, 0.2); }
+[data-theme="dark"] .storefront-hero__progress { background: rgba(242, 239, 233, 0.1); }
+[data-theme="dark"] .storefront-hero__reveal-inner { background: rgba(32, 28, 22, 0.72); border-color: rgba(201, 174, 133, 0.26); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 32px 72px rgba(0, 0, 0, 0.45); }
+[data-theme="dark"] .storefront-hero__depts { border-top-color: rgba(242, 239, 233, 0.12); }
+
+/* === 6. Reduced Motion Fallback === */
+.storefront-fallback-welcome { display: none; background: var(--surface); padding: clamp(3rem, 7vw, 5.5rem) var(--pad) clamp(2rem, 4vw, 3rem); text-align: center; }
+.storefront-fallback-welcome .storefront-hero__reveal-inner { margin: 0 auto; }
+
+.storefront-hero.is-reduced-motion { height: 100vh; height: 100dvh; }
+.storefront-hero.is-reduced-motion .storefront-hero__cue-wrap,
+.storefront-hero.is-reduced-motion .storefront-hero__skip,
+.storefront-hero.is-reduced-motion .storefront-hero__progress,
+.storefront-hero.is-reduced-motion .storefront-hero__reveal { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .storefront-hero { height: 100vh; height: 100dvh; }
+  .storefront-hero__cue-wrap,
+  .storefront-hero__skip,
+  .storefront-hero__progress,
+  .storefront-hero__reveal { display: none !important; }
+  .storefront-fallback-welcome { display: block; }
+}
+
+/* === 7. Responsive Adjustments === */
+@media (max-width: 720px) {
+  .storefront-hero { height: 280vh; }
+  .storefront-hero__skip { display: none; }
+  .storefront-hero__reveal { padding: calc(var(--nav-h) + 1.25rem) var(--pad) 1.75rem; }
+  .storefront-hero__actions { width: 100%; flex-direction: column; max-width: 300px; margin-bottom: 1.85rem; }
+  .storefront-hero__actions .btn { width: 100%; }
+}

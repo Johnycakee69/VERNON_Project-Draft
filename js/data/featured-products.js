@@ -1,15 +1,20 @@
-/* ==========================================================
-   Beta — Hand-Crafted Featured Products (10 UNIQLO Shirts)
-   Folder: data/featured-products.js
-   Loaded after data/product-factory.js and merged by js/products.js.
-   ========================================================== */
+/* ==========================================================================
+   VERNON — Hand-Crafted Featured Products (10 Signature UNIQLO Shirts)
+   File: js/data/featured-products.js
+   Loads on: index.html, catalog.html, product.html, brands.html
+   Reads:    window.ProductFactory.buildProduct
+   Provides: window.FEATURED_PRODUCTS (merged first into window.PRODUCTS)
+   ========================================================================== */
 (() => {
   'use strict';
 
-  const { buildProduct: p } = window.ProductFactory;
+  const { buildProduct } = window.ProductFactory;
+
+  /* --- 1. Signature UNIQLO Shirt Lineup --- */
+  // These 10 hand-curated shirts take priority over generated items in catalog-builder.js.
 
   const FEATURED_PRODUCTS = [
-    p({
+    buildProduct({
       id: 'uni-sh-01', brand: 'UNIQLO', name: 'Oxford Oversized Shirt', price: 49.90,
       gender: 'men', category: 'clothing', subcategory: 'shirts', style: 'Casual',
       occasions: ['Everyday', 'Campus'],
@@ -23,7 +28,7 @@
       attributes: { collar: 'Button-Down', sleeve: 'Long Sleeve', fabric: 'Oxford' },
       tagline: 'Relaxed dropped-shoulder Oxford cloth cut for effortless layering from desk to campus.',
     }),
-    p({
+    buildProduct({
       id: 'uni-sh-02', brand: 'UNIQLO', name: 'Oxford Slim Shirt - Striped', price: 49.90,
       gender: 'men', category: 'clothing', subcategory: 'shirts', style: 'Smart Casual',
       occasions: ['Work & Office'],
@@ -37,7 +42,7 @@
       attributes: { collar: 'Button-Down', sleeve: 'Long Sleeve', fabric: 'Oxford' },
       tagline: 'Clean-striped slim Oxford tailoring with a structured roll collar that holds its shape.',
     }),
-    p({
+    buildProduct({
       id: 'uni-sh-03', brand: 'UNIQLO', name: 'Premium Linen Shirt', price: 49.90,
       gender: 'men', category: 'clothing', subcategory: 'shirts', style: 'Casual',
       occasions: ['Travel', 'Everyday'],
@@ -51,7 +56,7 @@
       attributes: { collar: 'Regular', sleeve: 'Long Sleeve', fabric: 'Linen' },
       tagline: 'Airy long-staple European linen washed for a cool drape in warm weather and transit.',
     }),
-    p({
+    buildProduct({
       id: 'uni-sh-04', brand: 'UNIQLO', name: 'Cotton Linen Short Sleeve Shirt', price: 39.90,
       gender: 'men', category: 'clothing', subcategory: 'shirts', style: 'Casual',
       occasions: ['Travel'],
@@ -65,7 +70,7 @@
       attributes: { collar: 'Mandarin', sleeve: 'Short Sleeve', fabric: 'Linen' },
       tagline: 'Breathable cotton-linen weave with a clean stand collar made for pack-light escapes.',
     }),
-    p({
+    buildProduct({
       id: 'uni-sh-05', brand: 'UNIQLO', name: 'Flannel Shirt - Ombre Check', price: 49.90,
       gender: 'men', category: 'clothing', subcategory: 'shirts', style: 'Casual',
       occasions: ['Campus'],
@@ -79,7 +84,7 @@
       attributes: { collar: 'Regular', sleeve: 'Long Sleeve', fabric: 'Flannel' },
       tagline: 'Double-brushed cotton flannel with soft gradient checks for effortless open overshirt wear.',
     }),
-    p({
+    buildProduct({
       id: 'uni-sh-06', brand: 'UNIQLO', name: 'Flannel Shirt - Tartan Check', price: 49.90,
       gender: 'men', category: 'clothing', subcategory: 'shirts', style: 'Casual',
       occasions: ['Everyday'],
@@ -93,7 +98,7 @@
       attributes: { collar: 'Regular', sleeve: 'Long Sleeve', fabric: 'Flannel' },
       tagline: 'Heritage tartan brushed on both sides for instant warmth without unnecessary bulk.',
     }),
-    p({
+    buildProduct({
       id: 'uni-sh-07', brand: 'UNIQLO', name: 'Broadcloth Button-Down Shirt', price: 49.90,
       gender: 'men', category: 'clothing', subcategory: 'shirts', style: 'Smart Casual',
       occasions: ['Work & Office'],
@@ -107,7 +112,7 @@
       attributes: { collar: 'Button-Down', sleeve: 'Long Sleeve', fabric: 'Broadcloth' },
       tagline: 'Silky extra-fine cotton broadcloth cut clean enough for client meetings and weekend dinners.',
     }),
-    p({
+    buildProduct({
       id: 'uni-sh-08', brand: 'UNIQLO', name: 'Super Non-Iron Slim Shirt - Regular Collar', price: 49.90,
       gender: 'men', category: 'clothing', subcategory: 'shirts', style: 'Dress',
       occasions: ['Work & Office', 'Evening'],
@@ -121,7 +126,7 @@
       attributes: { collar: 'Regular', sleeve: 'Long Sleeve', fabric: 'Broadcloth' },
       tagline: 'Wrinkle-resistant dress shirting engineered to stay crisp straight off the hanger.',
     }),
-    p({
+    buildProduct({
       id: 'uni-sh-09', brand: 'UNIQLO', name: 'Super Non-Iron Slim Shirt - Spread Collar', price: 49.90,
       gender: 'men', category: 'clothing', subcategory: 'shirts', style: 'Dress',
       occasions: ['Evening'],
@@ -135,7 +140,7 @@
       attributes: { collar: 'Spread', sleeve: 'Long Sleeve', fabric: 'Broadcloth' },
       tagline: 'Wide spread collar framed cleanly for silk ties or sharp open-collar evening wear.',
     }),
-    p({
+    buildProduct({
       id: 'uni-sh-10', brand: 'UNIQLO', name: 'Rugger Shirt', price: 29.90,
       gender: 'men', category: 'clothing', subcategory: 'shirts', style: 'Casual',
       occasions: ['Campus', 'Active & Sport'],

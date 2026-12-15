@@ -1,0 +1,189 @@
+/* ==========================================================================
+   VERNON — Homepage Sections & Immersive Header Orchestration
+   File: css/pages/home.css
+   Loads on: index.html only
+   Pairs with: js/pages/home.js, js/pages/storefront-hero.js
+   ========================================================================== */
+
+/* === 1. Homepage Immersive Header Orchestration === */
+.home-page {
+  --strip-h: 0px;
+  --header-h: var(--nav-h);
+  background: var(--surface);
+}
+.home-page .utility { display: none; }
+
+.home-page .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-home-header);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid var(--line);
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Hide header while the 3D storefront walkthrough is playing */
+.home-page[data-hero-state="top"] .site-header,
+.home-page[data-hero-state="scrubbing"] .site-header {
+  transform: translateY(-104%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Reveal header on keyboard focus, search overlay, mobile menu, or after frame 90 */
+.home-page .site-header:focus-within,
+.home-page:has(.search-overlay.is-open) .site-header,
+.home-page:has(.mobile-menu:not([hidden])) .site-header {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom-color: var(--line);
+}
+
+.home-page[data-hero-state="interior"] .site-header {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom-color: var(--line);
+  box-shadow: 0 8px 28px rgba(17, 17, 17, 0.04);
+}
+
+[data-theme="dark"] .home-page .site-header,
+[data-theme="dark"] .home-page[data-hero-state="interior"] .site-header {
+  background: rgba(24, 20, 15, 0.86);
+  border-bottom-color: var(--line);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.38);
+}
+[data-theme="dark"] .home-page .site-header:focus-within,
+[data-theme="dark"] .home-page:has(.search-overlay.is-open) .site-header,
+[data-theme="dark"] .home-page:has(.mobile-menu:not([hidden])) .site-header {
+  background: rgba(24, 20, 15, 0.96);
+}
+
+/* === 2. Curated Departments Atelier Strip === */
+.atelier-strip { background: var(--surface); padding: clamp(1rem, 3vw, 2.25rem) var(--pad) clamp(2.5rem, 5vw, 4rem); }
+.atelier-strip__inner { max-width: 1380px; margin: 0 auto; border-top: 1px solid var(--line); padding-top: clamp(2rem, 4vw, 3rem); }
+.atelier-strip__header { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; margin-bottom: clamp(1.75rem, 3.2vw, 2.5rem); }
+.atelier-strip__kicker { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--secondary); }
+.atelier-strip__note { font-size: 0.86rem; color: var(--muted); max-width: 46ch; text-align: right; }
+
+.atelier-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 1.5rem); }
+.atelier-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 215px;
+  padding: 1.6rem 1.5rem 1.35rem;
+  background: var(--surface-bright);
+  border: 1px solid var(--line);
+  transition: transform 0.42s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s ease, box-shadow 0.42s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.atelier-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--secondary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.atelier-card:hover,
+.atelier-card:focus-visible { transform: translateY(-3px); border-color: rgba(108, 92, 69, 0.42); box-shadow: 0 18px 36px rgba(17, 17, 17, 0.055); }
+.atelier-card:hover::before,
+.atelier-card:focus-visible::before { transform: scaleX(1); }
+
+.atelier-card__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.55rem; }
+.atelier-card__index { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.2em; color: var(--secondary); }
+.atelier-card__arrow { font-family: var(--font-mono); font-size: 0.88rem; color: var(--muted); transition: transform 0.3s ease, color 0.3s ease; }
+.atelier-card:hover .atelier-card__arrow { transform: translateX(4px); color: var(--primary); }
+.atelier-card h3 { font-family: var(--font-display); font-size: 1.55rem; font-weight: 400; letter-spacing: -0.01em; margin-bottom: 0.45rem; color: var(--primary); }
+.atelier-card p { font-size: 0.83rem; line-height: 1.55; color: var(--muted); margin-bottom: 1.25rem; }
+.atelier-card__brands { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding-top: 0.85rem; border-top: 1px solid var(--line); }
+
+/* === 3. Shop by Occasion (3 × 2 Architectural Card Grid) === */
+.occasions { padding: clamp(2rem, 4.5vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4rem); background: var(--surface); }
+.occasion-grid { max-width: 1380px; margin: 0 auto; padding: 0 var(--pad); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface-bright);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  transition: transform .42s cubic-bezier(.2, .7, .2, 1), border-color .3s ease, box-shadow .42s cubic-bezier(.2, .7, .2, 1);
+}
+.tile__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-container); }
+.tile img { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.tile:hover,
+.tile:focus-visible { transform: translateY(-3px); border-color: rgba(108, 92, 69, 0.45); box-shadow: 0 18px 34px rgba(17, 17, 17, 0.06); }
+.tile:hover img,
+.tile:focus-visible img { transform: scale(1.05); }
+
+.tile__label {
+  padding: .95rem 1.15rem;
+  background: var(--surface-bright);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .88rem;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: var(--ink);
+  transition: background-color .25s ease;
+}
+.tile:hover .tile__label { background: var(--surface-container); }
+.tile__label::after { content: "→"; font-family: var(--font-mono); font-weight: 400; color: var(--secondary); transform: translateX(-2px); transition: transform .3s ease, color .3s ease; }
+.tile:hover .tile__label::after { transform: translateX(3px); color: var(--ink); }
+
+/* === 4. Trending Now Section === */
+.trending { padding: clamp(2.5rem, 6vw, 4.75rem) 0 var(--space); background: var(--surface); }
+.trending .product-grid { max-width: 1380px; margin: 0 auto; padding: 0 var(--pad); }
+
+/* === 5. Trust Bar === */
+.trust { background: var(--surface-bright); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.trust__inner { max-width: 1380px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: clamp(2rem, 4vw, 3rem) var(--pad); gap: 2rem; }
+.trust__item { display: flex; align-items: flex-start; gap: 1rem; text-align: left; }
+.trust__icon { width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; fill: none; stroke: var(--secondary); stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+.trust h3 { font-family: var(--font-mono); font-size: .7rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; margin-bottom: .38rem; color: var(--ink); }
+.trust p { color: var(--muted); font-size: .82rem; line-height: 1.55; }
+
+/* === 6. Editorial Scroll-In Reveal === */
+.home-page .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.75s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.home-page .reveal-on-scroll.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page[data-hero-state="top"] .site-header,
+  .home-page[data-hero-state="scrubbing"] .site-header { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .home-page .reveal-on-scroll { opacity: 1; transform: none; }
+}
+
+/* === 7. Responsive Adjustments === */
+@media (max-width: 1024px) {
+  .atelier-grid,
+  .occasion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .atelier-strip__header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .atelier-strip__note { text-align: left; }
+  .atelier-grid,
+  .occasion-grid,
+  .trust__inner { grid-template-columns: 1fr; }
+  .atelier-card { min-height: 168px; }
+}

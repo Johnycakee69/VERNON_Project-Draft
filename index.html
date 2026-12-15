@@ -10,16 +10,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/hero-frames/frame_001.webp" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/storefront-hero.css">
-  <script src="js/script.js" defer></script>
-  <script src="js/storefront-hero.js" defer></script>
-  <script src="data/product-factory.js" defer></script>
-  <script src="data/featured-products.js" defer></script>
-  <script src="data/catalog-builder.js" defer></script>
-  <script src="js/products.js" defer></script>
-  <script src="js/search.js" defer></script>
-  <script src="js/home.js" defer></script>
+  <!-- Shared Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- Page Stylesheets -->
+  <link rel="stylesheet" href="css/pages/home.css">
+  <link rel="stylesheet" href="css/pages/storefront-hero.css">
+
+  <!-- 1. Data Layer -->
+  <script src="js/data/taxonomy.js" defer></script>
+  <script src="js/data/product-factory.js" defer></script>
+  <script src="js/data/featured-products.js" defer></script>
+  <script src="js/data/catalog-builder.js" defer></script>
+  <script src="js/data/products.js" defer></script>
+  <!-- 2. Shared UI Components -->
+  <script src="js/components/header.js" defer></script>
+  <script src="js/components/cart.js" defer></script>
+  <script src="js/components/product-card.js" defer></script>
+  <script src="js/components/search.js" defer></script>
+  <!-- 3. Page Controllers -->
+  <script src="js/pages/storefront-hero.js" defer></script>
+  <script src="js/pages/home.js" defer></script>
 </head>
 <body class="home-page" data-hero-state="top">
 
@@ -39,7 +52,7 @@
   <nav class="nav" aria-label="Main"> 
     <a href="index.html" class="logo">VERNON</a>
 
-    <!-- 6 core categories; each .mega panel is filled by js/script.js -->
+    <!-- 6 core categories; each .mega panel is filled by js/components/header.js -->
     <ul class="nav__links">
       <li class="nav__item"><a href="catalog.html">New Arrival</a><div class="mega" data-mega="new-arrival"></div></li>
       <li class="nav__item"><a href="brands.html">Brand</a><div class="mega" data-mega="brand"></div></li>
@@ -278,7 +291,7 @@
     </div>
   </section>
 
-  <!-- ========== TRENDING NOW (rendered with real-time Bellroy swatches by js/home.js) ========== -->
+  <!-- ========== TRENDING NOW (rendered with real-time swatches by js/pages/home.js) ========== -->
   <section class="trending reveal-on-scroll" id="trending" aria-labelledby="trending-title">
     <div class="section-head">
       <div class="section-head__group">

@@ -1,11 +1,10 @@
-/* ==========================================================
-   Beta — Deterministic Scalable Catalog Generator
-   Folder: data/catalog-builder.js
-   Generates 10 unique products per brand inside every
-   subcategory that brand realistically carries, while
-   preserving the 10 hand-crafted UNIQLO shirts from
-   data/featured-products.js.
-   ========================================================== */
+/* ==========================================================================
+   VERNON — Deterministic Scalable Catalog Generator
+   File: js/data/catalog-builder.js
+   Loads on: index.html, catalog.html, product.html, brands.html
+   Reads:    window.ProductFactory.buildProduct, window.FEATURED_PRODUCTS
+   Provides: window.SUBCATEGORY_MATRIX, window.GENERATED_PRODUCTS
+   ========================================================================== */
 (() => {
   'use strict';
 
@@ -652,7 +651,7 @@
   function buildGeneratedCatalog() {
     const generated = [];
 
-    // Preserve hand-crafted UNIQLO shirts from data/featured-products.js
+    // Preserve hand-crafted UNIQLO shirts from js/data/featured-products.js
     const featured = window.FEATURED_PRODUCTS || [];
     const featuredPairs = new Set(featured.map(item => `${item.subcategory}::${item.brand}`));
 
@@ -690,7 +689,6 @@
           const subCode = subcategory.split('-').map(w => w.slice(0, 3)).join('');
           const id = `${profile.code}-${subCode}-${String(i + 1).padStart(2, '0')}`;
 
-          const subLabel = subcategory.replace(/-/g, ' ');
           const tagline = `${brand}'s ${name.toLowerCase()} in ${tpl.material.toLowerCase()} — tailored for effortless ${tpl.occasions[0].toLowerCase()} rotation.`;
 
           generated.push(buildProduct({

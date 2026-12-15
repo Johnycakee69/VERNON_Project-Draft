@@ -8,16 +8,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
   <script>try{if(localStorage.getItem('vernon-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
-  <link rel="stylesheet" href="css/catalog.css">
-  <script src="js/script.js" defer></script>
-  <script src="data/product-factory.js" defer></script>
-  <script src="data/featured-products.js" defer></script>
-  <script src="data/catalog-builder.js" defer></script>
-  <script src="js/products.js" defer></script>
-  <script src="js/search.js" defer></script>
-  <script src="js/catalog.js" defer></script>
+  <!-- Shared Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- Page Stylesheet -->
+  <link rel="stylesheet" href="css/pages/catalog.css">
+
+  <!-- 1. Data Layer -->
+  <script src="js/data/taxonomy.js" defer></script>
+  <script src="js/data/product-factory.js" defer></script>
+  <script src="js/data/featured-products.js" defer></script>
+  <script src="js/data/catalog-builder.js" defer></script>
+  <script src="js/data/products.js" defer></script>
+  <!-- 2. Shared UI Components -->
+  <script src="js/components/header.js" defer></script>
+  <script src="js/components/cart.js" defer></script>
+  <script src="js/components/product-card.js" defer></script>
+  <script src="js/components/search.js" defer></script>
+  <!-- 3. Page Controller -->
+  <script src="js/pages/catalog.js" defer></script>
 </head>
 <body>
 
@@ -73,7 +85,7 @@
 
 <main id="main" class="catalog">
 
-  <!-- Breadcrumb (populated by js/catalog.js) -->
+  <!-- Breadcrumb (populated by js/pages/catalog.js) -->
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <ol id="breadcrumb">
       <li><a href="index.html">Home</a></li>
@@ -111,7 +123,7 @@
       </form>
     </aside>
 
-    <!-- Product grid (rendered by js/catalog.js) -->
+    <!-- Product grid (rendered by js/pages/catalog.js) -->
     <section aria-label="Products">
       <div class="active-chips" id="active-chips" hidden></div>
       <div class="product-grid product-grid--3" id="catalog-grid"></div>

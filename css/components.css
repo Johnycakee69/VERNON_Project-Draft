@@ -1,0 +1,167 @@
+/* ==========================================================================
+   VERNON — Shared UI Components (Cards, Swatches, Breadcrumbs, Pills, Accordions)
+   File: css/components.css
+   Loads on: index.html, catalog.html, product.html, brands.html
+   Pairs with: js/components/product-card.js, search.js, pages/catalog.js, product.js
+   ========================================================================== */
+
+/* === 1. Shared Breadcrumb === */
+.breadcrumb {
+  padding: 1.5rem 0 0;
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: .5rem; }
+.breadcrumb li + li::before { content: "/"; margin-right: .5rem; color: rgba(17, 17, 17, 0.25); }
+.breadcrumb a:hover { color: var(--ink); }
+.breadcrumb [aria-current] { color: var(--ink); }
+
+/* === 2. Editorial Section Headings === */
+.section-head {
+  max-width: 1380px;
+  margin: 0 auto 2.25rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0 var(--pad);
+}
+.section-head__group { display: flex; flex-direction: column; gap: .35rem; }
+.section-head__kicker {
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+/* === 3. Shared Product Grid & Product Cards === */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-bright);
+  border: 1px solid var(--line);
+  transition: border-color .28s ease, box-shadow .38s cubic-bezier(.2, .7, .2, 1), transform .38s cubic-bezier(.2, .7, .2, 1);
+}
+.product:hover {
+  border-color: rgba(108, 92, 69, 0.38);
+  box-shadow: 0 18px 36px rgba(17, 17, 17, 0.055);
+  transform: translateY(-2px);
+}
+
+.product__media { display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--surface-container); }
+.product__media img { transition: transform var(--ease), opacity .2s ease; }
+.product__media img.is-fading { opacity: .65; }
+.product:hover .product__media img { transform: scale(1.04); }
+
+.product__body { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.05rem 1.1rem; }
+.product__brand { font-family: var(--font-mono); font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; color: var(--secondary); margin-bottom: .28rem; }
+.product h3 { font-family: var(--font); font-size: .92rem; font-weight: 500; line-height: 1.35; color: var(--ink); }
+.product h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.product__row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin: .65rem 0 .55rem; }
+.price { font-family: var(--font-mono); color: var(--ink); font-size: .84rem; font-weight: 500; letter-spacing: .01em; white-space: nowrap; }
+.product__meta { font-size: .72rem; color: var(--muted); margin: 0 0 .85rem; }
+.product .btn { width: 100%; margin-top: auto; padding: .76rem 1rem; font-size: .68rem; }
+
+/* === 4. Real-Time Bellroy-Style Color Swatches === */
+.card-swatches { display: flex; align-items: center; flex-wrap: wrap; gap: .38rem; margin: 0; }
+.card-swatch {
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(17, 17, 17, 0.22);
+  background: var(--swatch-fill, #222);
+  position: relative;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card-swatch:hover { transform: scale(1.14); }
+.card-swatch.is-active { box-shadow: 0 0 0 2px var(--surface-bright), 0 0 0 3.2px var(--primary); border-color: rgba(17, 17, 17, 0.15); }
+.card-swatches__name { font-size: .68rem; color: var(--muted); margin-left: .15rem; display: none; }
+
+/* === 5. Shared Filter & Suggestion Pills === */
+.search-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.search-pills--center { justify-content: center; margin-top: 1rem; }
+.search-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: .44rem .9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  font-size: .78rem;
+  letter-spacing: .02em;
+  transition: border-color .2s, background-color .2s, color .2s;
+}
+.search-pill:hover { border-color: var(--primary); background: var(--primary); color: var(--surface-bright); }
+
+.active-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.active-chips[hidden] { display: none; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .35rem .75rem;
+  background: var(--surface-bright);
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .06em;
+  color: var(--ink);
+  transition: border-color .2s, background-color .2s;
+}
+.chip:hover { border-color: var(--secondary); background: var(--surface-container); }
+.chip span[aria-hidden] { font-size: .85rem; line-height: 1; color: var(--muted); }
+
+/* === 6. Collapsible Detail Accordions === */
+.pdp-accordions { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--line); }
+.pdp-acc { border-bottom: 1px solid var(--line); }
+.pdp-acc summary {
+  padding: 1.35rem 0;
+  font-family: var(--font-mono);
+  font-size: .74rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pdp-acc summary::-webkit-details-marker { display: none; }
+.pdp-acc summary::after { content: "+"; font-size: 1.2rem; font-weight: 300; color: var(--secondary); }
+.pdp-acc[open] summary::after { content: "−"; }
+.pdp-acc__list { padding: 0 0 1.75rem 1.2rem; list-style: disc; max-width: 72ch; color: var(--muted); font-size: .92rem; line-height: 1.7; }
+.pdp-acc__list li + li { margin-top: .4rem; }
+
+/* === 7. Dark Mode Component Overrides === */
+[data-theme="dark"] .card-swatch.is-active { box-shadow: 0 0 0 2px var(--surface-bright), 0 0 0 3.5px var(--secondary); }
+[data-theme="dark"] .search-pill { background: rgba(38, 33, 26, 0.8); border-color: var(--line); color: var(--primary); }
+[data-theme="dark"] .search-pill:hover { background: var(--primary); color: var(--surface); border-color: var(--primary); }
+
+/* === 8. Responsive Component Rules === */
+@media (max-width: 1024px) {
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .section-head { flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+}
+@media (max-width: 480px) {
+  .product-grid { grid-template-columns: 1fr 1fr; gap: .9rem .75rem; }
+  .product__body { padding: .8rem .75rem .85rem; }
+  .product h3 { font-size: .82rem; }
+  .price { font-size: .76rem; }
+  .product .btn { padding: .68rem .5rem; font-size: .64rem; }
+}

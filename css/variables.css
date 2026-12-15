@@ -1,0 +1,99 @@
+/* ==========================================================================
+   VERNON — Design Tokens & Theme Variables
+   File: css/variables.css
+   Loads on: index.html, catalog.html, product.html, brands.html (1st CSS)
+   Provides: All :root palette, typography, spacing, z-index & dark tokens
+   ========================================================================== */
+
+/* === 1. Light Mode Palette & Semantic Aliases === */
+:root {
+  /* Core Men's Editorial Palette */
+  --primary: #111111;
+  --primary-container: #242629;
+  --secondary: #6c5c45;
+  --secondary-container: #f3dcc0;
+  --tertiary: #2e4039;
+  --tertiary-container: #d3e7dd;
+  --surface: #f5f3ef;
+  --surface-container: #f0eeea;
+  --surface-bright: #ffffff;
+  --outline: #747878;
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --inverse-primary: #c8c6c5;
+
+  /* Semantic Aliases */
+  --ink: var(--primary);
+  --muted: var(--outline);
+  --line: rgba(17, 17, 17, 0.10);
+  --line-strong: rgba(17, 17, 17, 0.22);
+  --bg: var(--surface);
+  --bg-soft: var(--surface-container);
+  --scrim: rgba(17, 17, 17, 0.26);
+  --oak-soft: rgba(108, 92, 69, 0.28);
+
+  /* Translucent Glass Surfaces */
+  --glass-light: rgba(255, 255, 255, 0.82);
+  --glass-alabaster: rgba(245, 243, 239, 0.82);
+  --glass-smoke: rgba(54, 48, 41, 0.62);
+  --glass-border: rgba(17, 17, 17, 0.09);
+  --glass-border-light: rgba(255, 255, 255, 0.22);
+
+  /* === 2. Typography === */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* === 3. Layout Spacing & Transitions === */
+  --strip-h: 32px;
+  --nav-h: 66px;
+  --header-h: calc(var(--strip-h) + var(--nav-h));
+  --space: clamp(3.25rem, 7vw, 6.25rem);
+  --pad: clamp(1.25rem, 4vw, 3.25rem);
+  --ease: 0.5s cubic-bezier(.2, .7, .2, 1);
+
+  /* === 4. Z-Index Stacking Scale === */
+  --z-header: 50;
+  --z-home-header: 60;
+  --z-search-backdrop: 75;
+  --z-search-overlay: 80;
+  --z-cart-overlay: 90;
+  --z-cart-drawer: 100;
+  --z-modal-backdrop: 110;
+  --z-modal: 120;
+  --z-skip-link: 200;
+}
+
+/* === 5. Nocturne Dark Mode Tokens (matched to Dark Storefront Frame 90 #18140F) === */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #f2efe9;
+  --primary-container: #26211a;
+  --secondary: #c9ae85;
+  --secondary-container: #332a1e;
+  --tertiary: #7da696;
+  --tertiary-container: #1f2e28;
+  --surface: #18140f;
+  --surface-container: #201c16;
+  --surface-bright: #26211a;
+  --outline: #9f9a90;
+  --error: #f28b82;
+  --error-container: #3b1d1d;
+  --inverse-primary: #18140f;
+
+  --line: rgba(242, 239, 233, 0.11);
+  --line-strong: rgba(242, 239, 233, 0.24);
+  --scrim: rgba(0, 0, 0, 0.48);
+  --oak-soft: rgba(201, 174, 133, 0.34);
+
+  --glass-light: rgba(24, 20, 15, 0.84);
+  --glass-alabaster: rgba(24, 20, 15, 0.82);
+  --glass-smoke: rgba(14, 12, 9, 0.76);
+  --glass-border: rgba(242, 239, 233, 0.11);
+  --glass-border-light: rgba(201, 174, 133, 0.28);
+}
+
+/* === 6. Responsive Token Adjustments === */
+@media (max-width: 720px) {
+  :root { --nav-h: 56px; }
+}
