@@ -38,6 +38,7 @@
       this.options = {
         frameCount: Number(rootEl.dataset.frameCount) || 90,
         frameBase: rootEl.dataset.frameBase || 'assets/hero-frames/frame_',
+        frameBaseDark: rootEl.dataset.frameBaseDark || 'assets/hero-frames-dark/frame_',
         frameExt: rootEl.dataset.frameExt || '.webp',
         lerpFactor: 0.14,
         maxDpr: 2,
@@ -54,6 +55,7 @@
       this.canvas = rootEl.querySelector('[data-hero-canvas]');
       this.cueWrap = rootEl.querySelector('[data-hero-cue]');
       this.skipBtn = rootEl.querySelector('[data-hero-skip]');
+      this.themeBtn = rootEl.querySelector('[data-hero-theme]');
       this.progressWrap = rootEl.querySelector('[data-hero-progress]');
       this.progressBar = rootEl.querySelector('[data-hero-progress-bar]');
       this.revealEl = rootEl.querySelector('[data-hero-reveal]');
@@ -61,12 +63,26 @@
       if (!this.stage || !this.canvas) return;
 
       this.ctx = this.canvas.getContext('2d', { alpha: false });
-      this.frames = new Array(this.options.frameCount).fill(null);
-      this.loaded = new Uint8Array(this.options.frameCount);
+      this.theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      this.frameSets = {
+        light: {
+          base: this.options.frameBase,
+          frames: new Array(this.options.frameCount).fill(null),
+          loaded: new Uint8Array(this.options.frameCount),
+          preloadingStarted: false,
+        },
+        dark: {
+          base: this.options.frameBaseDark,
+          frames: new Array(this.options.frameCount).fill(null),
+          loaded: new Uint8Array(this.options.frameCount),
+          preloadingStarted: false,
+        },
+      };
 
       this.currentFrame = 0;
       this.targetFrame = 0;
       this.drawnFrameIdx = -1;
+      this.drawnTheme = '';
       this.desiredFrameIdx = 0;
 
       this.cssWidth = 0;
@@ -75,7 +91,6 @@
 
       this.rafId = null;
       this.lastTime = 0;
-      this.preloadingStarted = false;
       this.destroyed = false;
 
       this.reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -85,26 +100,32 @@
       this._onResize = this._onResize.bind(this);
       this._onReducedMotionChange = this._onReducedMotionChange.bind(this);
       this._onSkipClick = this._onSkipClick.bind(this);
+      this._onThemeChange = this._onThemeChange.bind(this);
       this._tick = this._tick.bind(this);
 
       this._init();
     }
 
-    _frameUrl(zeroBasedIdx) {
+    _activeSet(theme = this.theme) {
+      return this.frameSets[theme] || this.frameSets.light;
+    }
+
+    _frameUrl(zeroBasedIdx, theme = this.theme) {
       const num = String(zeroBasedIdx + 1).padStart(3, '0');
-      return `${this.options.frameBase}${num}${this.options.frameExt}`;
+      return `${this._activeSet(theme).base}${num}${this.options.frameExt}`;
     }
 
     _init() {
       this._resizeCanvas();
       this._applyReducedMotionState();
 
-      // Load Frame 1 first with highest priority and paint immediately
-      this._loadFrame(0, { highPriority: true }).then(() => {
+      // Load Frame 1 of active theme first with highest priority and paint immediately
+      const startTheme = this.theme;
+      this._loadFrame(0, { highPriority: true, theme: startTheme }).then(() => {
         if (this.destroyed) return;
         this._drawNearestFrame(Math.round(this.currentFrame), true);
         if (!this.isReducedMotion) {
-          this._preloadRemainingFrames();
+          this._preloadRemainingFrames(startTheme);
         }
       });
 
@@ -119,6 +140,7 @@
       window.addEventListener('scroll', this._onScroll, { passive: true });
       window.addEventListener('resize', this._onResize, { passive: true });
       window.addEventListener('orientationchange', this._onResize, { passive: true });
+      window.addEventListener('vernon:themechange', this._onThemeChange);
 
       if (this.skipBtn) {
         this.skipBtn.addEventListener('click', this._onSkipClick);
@@ -131,15 +153,35 @@
       }
     }
 
+    _onThemeChange(event) {
+      const nextTheme = event?.detail?.theme === 'dark' ? 'dark' : 'light';
+      if (nextTheme === this.theme) return;
+      this.theme = nextTheme;
+      const targetIdx = clamp(Math.round(this.currentFrame), 0, this.options.frameCount - 1);
+
+      // Load the exact current frame in the new theme with high priority, then preload the rest
+      this._loadFrame(targetIdx, { highPriority: true, theme: nextTheme }).then(() => {
+        if (this.destroyed || this.theme !== nextTheme) return;
+        this._drawNearestFrame(targetIdx, true);
+        if (!this.isReducedMotion) {
+          this._preloadRemainingFrames(nextTheme);
+        }
+      });
+
+      // If another frame in the new theme is already cached, paint immediately
+      this._drawNearestFrame(targetIdx, true);
+    }
+
     _applyReducedMotionState() {
       this.root.classList.toggle('is-reduced-motion', this.isReducedMotion);
+      const set = this._activeSet();
       if (this.isReducedMotion) {
         this._stopLoop();
         this.currentFrame = 0;
         this.targetFrame = 0;
         this.canvas.style.opacity = '1';
         this._syncHeaderState('top');
-        if (this.loaded[0]) {
+        if (set.loaded[0]) {
           this._drawNearestFrame(0, true);
         }
       } else {
@@ -148,8 +190,8 @@
         this.currentFrame = this.targetFrame;
         this._updateVisualChrome(progress);
         this._drawNearestFrame(Math.round(this.currentFrame), true);
-        if (!this.preloadingStarted) {
-          this._preloadRemainingFrames();
+        if (!set.preloadingStarted) {
+          this._preloadRemainingFrames(this.theme);
         }
       }
     }
@@ -160,10 +202,11 @@
       this._applyReducedMotionState();
     }
 
-    _loadFrame(index, { highPriority = false } = {}) {
+    _loadFrame(index, { highPriority = false, theme = this.theme } = {}) {
       if (index < 0 || index >= this.options.frameCount) return Promise.resolve(false);
-      if (this.frames[index]) {
-        return Promise.resolve(Boolean(this.loaded[index]));
+      const set = this._activeSet(theme);
+      if (set.frames[index]) {
+        return Promise.resolve(Boolean(set.loaded[index]));
       }
 
       return new Promise(resolve => {
@@ -172,18 +215,22 @@
         if (highPriority && 'fetchPriority' in img) {
           img.fetchPriority = 'high';
         }
-        this.frames[index] = img;
+        set.frames[index] = img;
 
         const handleLoad = () => {
           if (this.destroyed) return resolve(false);
-          this.loaded[index] = 1;
+          set.loaded[index] = 1;
 
-          // If this newly loaded frame improves our current view, paint immediately
-          const desired = this.desiredFrameIdx;
-          const prevDist = this.drawnFrameIdx >= 0 ? Math.abs(this.drawnFrameIdx - desired) : Infinity;
-          const nextDist = Math.abs(index - desired);
-          if (nextDist < prevDist || (index === 0 && this.drawnFrameIdx === -1)) {
-            this._drawNearestFrame(desired, true);
+          // If this newly loaded frame belongs to the active theme and improves our current view, paint immediately
+          if (theme === this.theme) {
+            const desired = this.desiredFrameIdx;
+            const prevDist = (this.drawnFrameIdx >= 0 && this.drawnTheme === theme)
+              ? Math.abs(this.drawnFrameIdx - desired)
+              : Infinity;
+            const nextDist = Math.abs(index - desired);
+            if (nextDist < prevDist || this.drawnTheme !== theme || (index === 0 && this.drawnFrameIdx === -1)) {
+              this._drawNearestFrame(desired, true);
+            }
           }
           resolve(true);
         };
@@ -194,7 +241,7 @@
 
         img.onload = handleLoad;
         img.onerror = handleError;
-        img.src = this._frameUrl(index);
+        img.src = this._frameUrl(index, theme);
 
         if (img.complete && img.naturalWidth > 0) {
           handleLoad();
@@ -202,25 +249,30 @@
       });
     }
 
-    _preloadRemainingFrames() {
-      if (this.preloadingStarted || this.destroyed) return;
-      this.preloadingStarted = true;
+    _preloadRemainingFrames(theme = this.theme) {
+      const set = this._activeSet(theme);
+      if (set.preloadingStarted || this.destroyed) return;
+      set.preloadingStarted = true;
 
       const total = this.options.frameCount;
       const queue = [];
-      const seen = new Set([0]);
+      const seen = new Set();
 
-      // Pass 0: If page loaded mid-scroll, fetch the active target frame immediately
+      // Pass 0: Prioritize Frame 1 and current target frame
       const startTarget = clamp(Math.round(this.targetFrame), 0, total - 1);
-      if (!seen.has(startTarget)) {
-        queue.push(startTarget);
-        seen.add(startTarget);
-      }
+      [0, startTarget].forEach(idx => {
+        if (!seen.has(idx) && !set.loaded[idx]) {
+          queue.push(idx);
+          seen.add(idx);
+        }
+      });
 
       // Pass 1: Keyframes every 5 frames (plus final frame) for rapid full-timeline scrubbing
       for (let i = 4; i < total; i += 5) {
-        queue.push(i);
-        seen.add(i);
+        if (!seen.has(i)) {
+          queue.push(i);
+          seen.add(i);
+        }
       }
       if (!seen.has(total - 1)) {
         queue.push(total - 1);
@@ -237,7 +289,7 @@
         if (this.destroyed || this.isReducedMotion) return;
         if (cursor >= queue.length) return;
         const nextIdx = queue[cursor++];
-        this._loadFrame(nextIdx).then(worker);
+        this._loadFrame(nextIdx, { theme }).then(worker);
       };
 
       const workers = Math.min(this.options.preloadConcurrency, queue.length);
@@ -269,15 +321,15 @@
       this._drawNearestFrame(Math.round(this.currentFrame), true);
     }
 
-    _findNearestLoadedIndex(targetIdx) {
-      if (this.loaded[targetIdx]) return targetIdx;
+    _findNearestLoadedIndex(targetIdx, set = this._activeSet()) {
+      if (set.loaded[targetIdx]) return targetIdx;
 
       const maxOffset = this.options.frameCount - 1;
       for (let offset = 1; offset <= maxOffset; offset++) {
         const lower = targetIdx - offset;
-        if (lower >= 0 && this.loaded[lower]) return lower;
+        if (lower >= 0 && set.loaded[lower]) return lower;
         const upper = targetIdx + offset;
-        if (upper < this.options.frameCount && this.loaded[upper]) return upper;
+        if (upper < this.options.frameCount && set.loaded[upper]) return upper;
       }
       return -1;
     }
@@ -286,11 +338,12 @@
       const clampedIdx = clamp(requestedIdx, 0, this.options.frameCount - 1);
       this.desiredFrameIdx = clampedIdx;
 
-      const bestIdx = this._findNearestLoadedIndex(clampedIdx);
+      const set = this._activeSet();
+      const bestIdx = this._findNearestLoadedIndex(clampedIdx, set);
       if (bestIdx === -1) return;
-      if (!force && bestIdx === this.drawnFrameIdx) return;
+      if (!force && bestIdx === this.drawnFrameIdx && this.drawnTheme === this.theme) return;
 
-      const img = this.frames[bestIdx];
+      const img = set.frames[bestIdx];
       if (!img || !img.naturalWidth || !img.naturalHeight) return;
 
       const cw = this.cssWidth;
@@ -317,7 +370,7 @@
         offsetY = 0;
       }
 
-      this.ctx.fillStyle = '#F6F6F6';
+      this.ctx.fillStyle = this.theme === 'dark' ? '#18140F' : '#F6F6F6';
       this.ctx.fillRect(0, 0, cw, ch);
       this.ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
 
@@ -326,6 +379,7 @@
       }
 
       this.drawnFrameIdx = bestIdx;
+      this.drawnTheme = this.theme;
     }
 
     _getScrollProgress() {
@@ -427,6 +481,12 @@
         this.skipBtn.style.pointerEvents = cueOpacity <= 0.05 ? 'none' : 'auto';
       }
 
+      if (this.themeBtn) {
+        this.themeBtn.style.opacity = cueOpacity.toFixed(4);
+        this.themeBtn.style.visibility = cueOpacity <= 0.005 ? 'hidden' : 'visible';
+        this.themeBtn.style.pointerEvents = cueOpacity <= 0.05 ? 'none' : 'auto';
+      }
+
       // 2. Whisper-thin bottom progress hairline
       if (this.progressBar) {
         this.progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
@@ -454,13 +514,13 @@
         this.revealEl.setAttribute('aria-hidden', revealT <= 0.05 ? 'true' : 'false');
       }
 
-      // 5. Coordinate homepage floating header visibility
-      if (progress <= 0.08) {
-        this._syncHeaderState('top');
-      } else if (progress < 0.80) {
-        this._syncHeaderState('scrubbing');
-      } else {
+      // 5. Reveal top navigation bar only after scrolling finishes the frame sequence
+      if (progress >= 0.95) {
         this._syncHeaderState('interior');
+      } else if (progress <= 0.08) {
+        this._syncHeaderState('top');
+      } else {
+        this._syncHeaderState('scrubbing');
       }
     }
 
@@ -476,6 +536,7 @@
       window.removeEventListener('scroll', this._onScroll);
       window.removeEventListener('resize', this._onResize);
       window.removeEventListener('orientationchange', this._onResize);
+      window.removeEventListener('vernon:themechange', this._onThemeChange);
       if (this.skipBtn) {
         this.skipBtn.removeEventListener('click', this._onSkipClick);
       }

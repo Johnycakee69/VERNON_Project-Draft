@@ -18,6 +18,12 @@
   --oak-soft: rgba(108, 92, 69, 0.28);
 }
 
+[data-theme="dark"] {
+  --gallery: #18140f;
+  --oak: #c9ae85;
+  --oak-soft: rgba(201, 174, 133, 0.34);
+}
+
 /* ---------- Homepage immersive frosted header orchestration ---------- */
 .home-page {
   --strip-h: 0px;
@@ -35,49 +41,58 @@
   left: 0;
   right: 0;
   z-index: 60;
-  background: rgba(245, 243, 239, 0.56);
+  background: rgba(255, 255, 255, 0.84);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+  border-bottom: 1px solid var(--line);
   transition:
-    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.42s ease,
     background-color 0.35s ease,
     border-color 0.35s ease,
     box-shadow 0.35s ease;
 }
 
-/* During active 3D doorway walk-through, let the architecture breathe edge-to-edge */
+/* Stay hidden from Frame 1 through the entire 3D walkthrough until frames finish */
+.home-page[data-hero-state="top"] .site-header,
 .home-page[data-hero-state="scrubbing"] .site-header {
   transform: translateY(-104%);
+  opacity: 0;
+  pointer-events: none;
 }
 
-/* Keep header accessible whenever hovered, focused, or search/mobile menu is active */
-.home-page .site-header:hover,
+/* Keep header accessible if focused via keyboard or if search/mobile menu is opened */
 .home-page .site-header:focus-within,
 .home-page:has(.search-overlay.is-open) .site-header,
 .home-page:has(.mobile-menu:not([hidden])) .site-header {
   transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
   background: rgba(255, 255, 255, 0.94);
   border-bottom-color: var(--line);
 }
 
-/* Once arrived on the sunlit interior wall & below, settle into frosted gallery glass */
+/* Once the 90-frame walkthrough finishes, slide the top bar smoothly into view */
 .home-page[data-hero-state="interior"] .site-header {
   transform: translateY(0);
-  background: rgba(255, 255, 255, 0.84);
+  opacity: 1;
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.88);
   border-bottom-color: var(--line);
   box-shadow: 0 8px 28px rgba(17, 17, 17, 0.04);
 }
 
-/* Invisible hover sensor at top 16px so desktop users can summon nav mid-scrub */
-.home-page .site-header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  height: 16px;
-  pointer-events: auto;
+[data-theme="dark"] .home-page .site-header,
+[data-theme="dark"] .home-page[data-hero-state="interior"] .site-header {
+  background: rgba(24, 20, 15, 0.86);
+  border-bottom-color: var(--line);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.38);
+}
+
+[data-theme="dark"] .home-page .site-header:focus-within,
+[data-theme="dark"] .home-page:has(.search-overlay.is-open) .site-header,
+[data-theme="dark"] .home-page:has(.mobile-menu:not([hidden])) .site-header {
+  background: rgba(24, 20, 15, 0.96);
 }
 
 /* ==========================================================
@@ -103,12 +118,17 @@
 .storefront-hero__canvas {
   position: absolute;
   inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
   display: block;
   will-change: opacity;
   /* Paint Frame 1 immediately before JS initializes for zero flash */
   background: var(--gallery) url("../assets/hero-frames/frame_001.webp") center / cover no-repeat;
+}
+
+[data-theme="dark"] .storefront-hero__canvas {
+  background: var(--gallery) url("../assets/hero-frames-dark/frame_001.webp") center / cover no-repeat;
 }
 
 .storefront-hero__noscript-img {
@@ -207,6 +227,93 @@
 @keyframes vernonChevronFloat {
   0%, 100% { transform: translateY(0); opacity: 0.55; }
   50%      { transform: translateY(3px); opacity: 1; }
+}
+
+/* Floating theme toggle pill on the hero facade (bottom-left, mirrors Enter button) */
+.storefront-hero__theme {
+  position: absolute;
+  left: var(--pad);
+  bottom: clamp(1.4rem, 3.8vh, 2.5rem);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  background: rgba(245, 243, 239, 0.72);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
+  pointer-events: auto;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.storefront-hero__theme:hover {
+  background: var(--primary);
+  color: var(--surface-bright);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.storefront-hero__theme svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Dark mode frosted glass overrides for hero cue, controls & reveal card */
+[data-theme="dark"] .storefront-hero__cue-wrap {
+  background: linear-gradient(
+    to top,
+    rgba(24, 20, 15, 0.68) 0%,
+    rgba(24, 20, 15, 0.22) 52%,
+    rgba(24, 20, 15, 0) 100%
+  );
+}
+
+[data-theme="dark"] .storefront-hero__cue,
+[data-theme="dark"] .storefront-hero__skip,
+[data-theme="dark"] .storefront-hero__theme {
+  background: rgba(24, 20, 15, 0.66);
+  border-color: rgba(201, 174, 133, 0.28);
+  color: var(--primary);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .storefront-hero__skip:hover,
+[data-theme="dark"] .storefront-hero__theme:hover {
+  background: var(--primary);
+  color: var(--surface);
+  border-color: var(--primary);
+}
+
+[data-theme="dark"] .storefront-hero__cue-stem {
+  background: rgba(242, 239, 233, 0.2);
+}
+
+[data-theme="dark"] .storefront-hero__progress {
+  background: rgba(242, 239, 233, 0.1);
+}
+
+[data-theme="dark"] .storefront-hero__reveal-inner {
+  background: rgba(32, 28, 22, 0.72);
+  border-color: rgba(201, 174, 133, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 32px 72px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .storefront-hero__depts {
+  border-top-color: rgba(242, 239, 233, 0.12);
 }
 
 /* Discreet frosted skip control (fades out with scroll cue in first 15%) */
@@ -443,8 +550,11 @@
     display: block;
   }
 
+  .home-page[data-hero-state="top"] .site-header,
   .home-page[data-hero-state="scrubbing"] .site-header {
     transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
 }
 

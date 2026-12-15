@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VERNON — Clothing, Shoes, Bags &amp; Accessories</title>
   <meta name="description" content="VERNON — Considered menswear, footwear, bags and accessories from our curated multi-tier brand lineup.">
+  <script>try{if(localStorage.getItem('vernon-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
@@ -49,6 +50,10 @@
     </ul>
 
     <div class="nav__actions">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Toggle Light / Dark Mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
       <button class="icon-btn" aria-label="Search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       </button>
@@ -78,6 +83,7 @@
     data-storefront-hero
     data-frame-count="90"
     data-frame-base="assets/hero-frames/frame_"
+    data-frame-base-dark="assets/hero-frames-dark/frame_"
     data-frame-ext=".webp"
     aria-label="VERNON Flagship Storefront Entrance"
   >
@@ -108,6 +114,13 @@
         </div>
       </div>
 
+      <!-- Theme switcher pill on the hero facade (toggles Light / Dark 3D storefront) -->
+      <button type="button" class="storefront-hero__theme theme-toggle" data-hero-theme data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span data-theme-label>Dark</span>
+      </button>
+
       <!-- Subtle quick-skip button for repeat visitors & keyboard accessibility -->
       <button type="button" class="storefront-hero__skip" data-hero-skip aria-label="Skip storefront entrance animation">
         <span>Enter</span>
@@ -116,7 +129,7 @@
         </svg>
       </button>
 
-      <!-- Sunlit #F6F6F6 interior gallery wall editorial reveal -->
+      <!-- Sunlit interior gallery wall editorial reveal -->
       <div class="storefront-hero__reveal" data-hero-reveal aria-hidden="true">
         <div class="storefront-hero__reveal-inner">
           <p class="storefront-hero__eyebrow">VERNON · Flagship Collection</p>

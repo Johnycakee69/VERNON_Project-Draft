@@ -15,6 +15,39 @@
   const money = n => `$${Number(n).toFixed(2)}`;
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+  /* ---------- 0. Theme Engine (Light / Nocturne Dark Mode) ---------- */
+  const THEME_KEY = 'vernon-theme';
+
+  function getTheme() {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  }
+
+  function applyTheme(nextTheme, persist = true) {
+    const theme = nextTheme === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    if (persist) localStorage.setItem(THEME_KEY, theme);
+
+    document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+      const isDark = theme === 'dark';
+      btn.setAttribute('aria-pressed', isDark);
+      btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      const labelEl = btn.querySelector('[data-theme-label]');
+      if (labelEl) labelEl.textContent = isDark ? 'Light' : 'Dark';
+    });
+
+    window.dispatchEvent(new CustomEvent('vernon:themechange', { detail: { theme } }));
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-theme-toggle]');
+    if (!btn) return;
+    applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
+  });
+
+  applyTheme(getTheme(), false);
+
   /* ---------- Exact department taxonomy + top 4 featured brands ---------- */
   const MENU = {
     'new-arrival': {

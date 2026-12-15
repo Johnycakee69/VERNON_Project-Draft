@@ -60,6 +60,76 @@
   --ease: 0.5s cubic-bezier(.2, .7, .2, 1);
 }
 
+/* ---------- Nocturne Dark Mode Tokens (matched to Dark Storefront Frame 90 #18140F) ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #f2efe9;
+  --primary-container: #26211a;
+  --secondary: #c9ae85;
+  --secondary-container: #332a1e;
+  --tertiary: #7da696;
+  --tertiary-container: #1f2e28;
+  --surface: #18140f;
+  --surface-container: #201c16;
+  --surface-bright: #26211a;
+  --outline: #9f9a90;
+  --error: #f28b82;
+  --error-container: #3b1d1d;
+  --inverse-primary: #18140f;
+
+  --line: rgba(242, 239, 233, 0.11);
+  --line-strong: rgba(242, 239, 233, 0.24);
+  --scrim: rgba(0, 0, 0, 0.48);
+
+  --glass-light: rgba(24, 20, 15, 0.84);
+  --glass-alabaster: rgba(24, 20, 15, 0.82);
+  --glass-smoke: rgba(14, 12, 9, 0.76);
+  --glass-border: rgba(242, 239, 233, 0.11);
+  --glass-border-light: rgba(201, 174, 133, 0.28);
+}
+
+/* Theme toggle icon visibility */
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+
+/* Dark mode surface & button refinements across all pages */
+[data-theme="dark"] .site-header:hover,
+[data-theme="dark"] .site-header:focus-within { background: rgba(24, 20, 15, 0.96); }
+[data-theme="dark"] .utility { background: #100d0a; color: var(--outline); border-bottom-color: var(--line); }
+[data-theme="dark"] .mega { background: rgba(24, 20, 15, 0.96); border-color: var(--line); box-shadow: 0 24px 52px rgba(0, 0, 0, 0.52); }
+[data-theme="dark"] .mobile-menu { background: rgba(24, 20, 15, 0.97); }
+[data-theme="dark"] .drawer { background: rgba(24, 20, 15, 0.96); border-left: 1px solid var(--line); }
+[data-theme="dark"] .search-overlay { background: rgba(24, 20, 15, 0.95); border-bottom-color: var(--line); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55); }
+[data-theme="dark"] .search-bar__close,
+[data-theme="dark"] .search-pill { background: rgba(38, 33, 26, 0.8); border-color: var(--line); color: var(--primary); }
+[data-theme="dark"] .search-bar__close:hover,
+[data-theme="dark"] .search-pill:hover { background: var(--primary); color: var(--surface); border-color: var(--primary); }
+[data-theme="dark"] .btn--dark { background: var(--primary); color: var(--surface); border-color: var(--primary); }
+[data-theme="dark"] .btn--dark:hover { background: transparent; color: var(--primary); border-color: var(--primary); }
+[data-theme="dark"] .btn--outline-dark { background: rgba(38, 33, 26, 0.58); color: var(--primary); border-color: rgba(201, 174, 133, 0.36); }
+[data-theme="dark"] .btn--outline-dark:hover { background: var(--primary); color: var(--surface); border-color: var(--primary); }
+[data-theme="dark"] .badge { background: var(--secondary); color: #18140f; }
+[data-theme="dark"] .qty button:hover { background: var(--primary); color: var(--surface); border-color: var(--primary); }
+[data-theme="dark"] .card-swatch.is-active { box-shadow: 0 0 0 2px var(--surface-bright), 0 0 0 3.5px var(--secondary); }
+[data-theme="dark"] .footer { background: #100d0a; border-top: 1px solid var(--line); }
+[data-theme="dark"] .filters { background: rgba(32, 28, 22, 0.78); }
+[data-theme="dark"] .pdp-info { background: rgba(32, 28, 22, 0.84); }
+[data-theme="dark"] .size-modal { background: rgba(28, 24, 18, 0.96); border-color: var(--line-strong); }
+[data-theme="dark"] .sort select,
+[data-theme="dark"] .bag-select { background-color: var(--surface-bright); color: var(--primary); border-color: var(--line-strong); }
+[data-theme="dark"] .color-card,
+[data-theme="dark"] .size-pill,
+[data-theme="dark"] .pdp-actions__wish,
+[data-theme="dark"] .pagination__btn { background: var(--surface-bright); color: var(--primary); border-color: var(--line-strong); }
+[data-theme="dark"] .size-pill.is-selected,
+[data-theme="dark"] .unit-tab[aria-pressed="true"],
+[data-theme="dark"] .pagination__btn:hover { background: var(--primary); color: var(--surface); border-color: var(--primary); }
+[data-theme="dark"] .size-pill:disabled { background: rgba(255, 255, 255, 0.04); color: rgba(242, 239, 233, 0.3); }
+[data-theme="dark"] .check input:checked { border-color: var(--secondary); background: var(--secondary); box-shadow: inset 0 0 0 3px var(--surface-container); }
+[data-theme="dark"] .editorial-char .char-watch rect,
+[data-theme="dark"] .editorial-char .char-arm-inspect circle { fill: var(--surface); }
+
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
